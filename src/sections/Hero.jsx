@@ -163,7 +163,7 @@ export const Hero = () => {
           </div>
 
           {/* Right Column - Profile Presentation Frame */}
-          <div className="relative animate-fade-in animation-delay-300 overflow-visible">
+          <div className="relative overflow-visible">
             <div className="relative w-full max-w-[18rem] sm:max-w-sm md:max-w-md mx-auto">
               <div
                 className="absolute inset-0 
@@ -171,10 +171,12 @@ export const Hero = () => {
               from-primary/30 via-transparent 
               to-primary/10 blur-2xl animate-pulse"
               />
-              <div className="relative glass rounded-3xl p-2 glow-border">
+              <div className="relative glass rounded-3xl p-2 glow-border animate-fade-in animation-delay-100">
                 <img
                   src="/profile-photo.jpg"
                   alt="Hitesh Kumar Parida"
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full aspect-[4/5] object-cover object-center rounded-2xl"
                 />
 

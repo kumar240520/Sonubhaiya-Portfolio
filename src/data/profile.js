@@ -17,7 +17,7 @@ export const projectLinks = {
     github: "https://github.com/kumar240520",
   },
   udanSmart: {
-    live: "https://github.com/kumar240520/Udaan-A-smart-student-Tool",
+    live: "https://udaan-smart-campus-connect.lovable.app/dashboard",
     github: "https://github.com/kumar240520/Udaan-A-smart-student-Tool",
   },
 };

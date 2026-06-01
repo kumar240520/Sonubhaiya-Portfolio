@@ -1,75 +1,55 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: rgba(0, 0, 0, 0.4);
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  /* GPU acceleration */
-  transform: translate3d(0, 0, 0);
-  transition: opacity 0.15s ease-out;
+  transition: opacity 0.2s ease-out;
 }
 
-/* Blur only the main app root, leaving the modal clear */
 .modal-blur-active #root {
-  filter: blur(10px);
-  transition: filter 0.18s ease-out;
+  filter: blur(12px);
+  pointer-events: none;
 }
 
-.modal-content {
+.modal-container {
   width: 100%;
-  max-width: 800px;
-  max-height: 90vh;
+  max-width: 850px;
+  max-height: 85vh;
   border-radius: 1.5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
-  /* Ultra-fast instant-feel entrance */
-  animation: modal-pop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: modal-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.modal-body {
+  padding: 2rem;
+  overflow-y: auto !important;
+  flex: 1;
+  background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+/* Ensure images and content inside modal don't cause horizontal overflow */
+.modal-body * {
+  max-width: 100%;
 }
 
 @keyframes modal-pop {
   from {
     opacity: 0;
-    transform: scale(0.97) translate3d(0, 8px, 0);
+    transform: scale(0.95) translateY(15px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1) translateY(0);
   }
-}
-
-.modal-header {
-  padding: 1.5rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-surface) 95%, transparent);
-}
-
-.modal-close-btn {
-  color: var(--color-muted-foreground);
-  transition: all 0.2s;
-  padding: 0.5rem;
-  border-radius: 50%;
-}
-
-.modal-close-btn:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
-  color: var(--color-primary);
-  transform: rotate(90deg);
-}
-
-.modal-body {
-  padding: 2rem;
-  overflow-y: auto;
-  background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -85,18 +65,11 @@
   border-radius: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-primary) 80%, black);
-}
-
 @media (max-width: 640px) {
-  .modal-content {
-    max-height: 95vh;
-    border-radius: 1rem;
-  }
-  
-  .modal-header {
-    padding: 1rem 1.25rem;
+  .modal-container {
+    max-height: 90vh;
+    border-radius: 1.25rem;
+    margin: 0.5rem;
   }
   
   .modal-body {
