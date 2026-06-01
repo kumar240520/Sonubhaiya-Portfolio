@@ -1,0 +1,105 @@
+.dock-outer {
+  margin: 0 0.5rem;
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  overflow: visible;
+}
+
+.dock-panel {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  width: fit-content;
+  gap: 1rem;
+  border-radius: 1rem;
+  background-color: #120F17;
+  border: 1px solid #222;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.dock-panel.mobile-nav-dock {
+  position: static;
+  transform: none;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 18%, var(--color-border));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  backdrop-filter: blur(18px);
+  padding: 0.25rem;
+}
+
+.dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #120F17;
+  border: 1px solid #222;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  outline: none;
+}
+
+.mobile-nav-dock .dock-item {
+  border-radius: 999px;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-muted-foreground);
+  box-shadow: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-nav-dock .dock-item.active {
+  background-color: var(--gooey-nav-active-bg, #93c5fd);
+  border-color: transparent;
+  color: var(--gooey-nav-active-text, #0f2f66);
+}
+
+.dark .mobile-nav-dock .dock-item.active {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.dock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-dock .dock-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 2.25;
+}
+
+.dock-label {
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  width: fit-content;
+  white-space: pre;
+  border-radius: 0.375rem;
+  border: 1px solid #222;
+  background-color: #120F17;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+.mobile-nav-dock .dock-label {
+  top: -2rem;
+  border-color: color-mix(in srgb, var(--color-foreground) 18%, var(--color-border));
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+}

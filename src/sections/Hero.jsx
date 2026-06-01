@@ -1,0 +1,245 @@
+import { Button } from "@/components/Button";
+import {
+  ArrowRight,
+  ChevronDown,
+  Github,
+  Linkedin,
+  Download,
+} from "lucide-react";
+import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import LogoLoop from "../components/LogoLoop"; // Adjust path to wherever your LogoLoop component is saved
+import { profile } from "../data/profile";
+
+// React Icons imports for the technical mapping array
+import { 
+  SiJavascript, 
+  SiTypescript, 
+  SiPython, 
+  SiReact, 
+  SiHtml5, 
+  SiTailwindcss, 
+  SiBootstrap, 
+  SiNodedotjs, 
+  SiExpress, 
+  SiMongodb, 
+  SiPostgresql, 
+  SiSupabase, 
+  SiGit, 
+  SiGithub, 
+  SiPostman, 
+  SiVercel, 
+  SiNetlify 
+} from 'react-icons/si';
+
+// Grouping technical skills as proper objects for the custom LogoLoop structure
+const techLogos = [
+  { node: <SiJavascript />, title: "JavaScript" },
+  { node: <SiTypescript />, title: "TypeScript" },
+  { node: <SiPython />, title: "Python" },
+  { node: <SiReact />, title: "React.js" },
+  { node: <SiHtml5 />, title: "HTML5" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS" },
+  { node: <SiBootstrap />, title: "Bootstrap" },
+  { node: <SiNodedotjs />, title: "Node.js" },
+  { node: <SiExpress />, title: "Express.js" },
+  { node: <SiMongodb />, title: "MongoDB" },
+  { node: <SiPostgresql />, title: "SQL" },
+  { node: <SiSupabase />, title: "Supabase" },
+  { node: <SiGit />, title: "Git" },
+  { node: <SiGithub />, title: "GitHub" },
+  { node: <SiPostman />, title: "Postman" },
+  { node: <SiVercel />, title: "Vercel" },
+  { node: <SiNetlify />, title: "Netlify" },
+];
+
+const floatingParticles = Array.from({ length: 30 }, (_, i) => {
+  const seed = i + 1;
+  const left = (seed * 37) % 100;
+  const top = (seed * 53) % 100;
+  const duration = 15 + ((seed * 17) % 20);
+  const delay = ((seed * 11) % 50) / 10;
+
+  return { left, top, duration, delay };
+});
+
+export const Hero = () => {
+  return (
+    <section className="relative min-h-screen flex items-center overflow-x-hidden overflow-y-visible">
+      {/* Background Graphic Grid */}
+      <div className="absolute inset-0">
+        <img
+          src="/hero-bg.jpg"
+          alt="Hero layout graphics"
+          className="w-full h-full object-cover opacity-20 dark:opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-background/86 to-background" />
+      </div>
+
+      {/* Floating Design Particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {floatingParticles.map((particle, i) => (
+          <div
+            key={i}
+            className="absolute w-1.5 h-1.5 rounded-full opacity-60"
+            style={{
+              backgroundColor: "var(--color-primary)",
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
+              animation: `slow-drift ${particle.duration}s ease-in-out infinite`,
+              animationDelay: `${particle.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Content Layout Layer */}
+      <div className="container mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left Column - Text Details */}
+          <div className="space-y-8">
+            <div className="animate-fade-in">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
+                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                Full Stack Developer | MERN Specialist
+              </span>
+            </div>
+
+            {/* Headline */}
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
+                Building <span className="text-primary glow-text">impactful</span>
+                <br />
+                solutions with
+                <br />
+                <span className="font-serif italic font-normal text-secondary-foreground">
+                  modern AI technology.
+                </span>
+              </h1>
+              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
+                Hi, I'm Hitesh Kumar Parida. A software engineer specializing in JavaScript, Python, and React, building scalable full-stack applications with architectural precision.
+              </p>
+            </div>
+
+            {/* Actions CTA Selection */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 animate-fade-in animation-delay-300">
+              <Button as="a" href="#contact" size="lg" className="w-full sm:w-auto">
+                Contact Me <ArrowRight className="w-5 h-5" />
+              </Button>
+              <AnimatedBorderButton as="a" href={profile.resume} download="Hitesh-Kumar-Parida-Resume.pdf" className="w-full sm:w-auto">
+                <Download className="w-5 h-5" />
+                Download CV
+              </AnimatedBorderButton>
+            </div>
+
+            {/* Handled Social Channels mapping */}
+            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
+              <span className="text-sm text-muted-foreground">Follow me: </span>
+              {[
+                { icon: Github, href: profile.github, label: "GitHub" },
+                { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
+              ].map((social, idx) => (
+                <a
+                  key={idx}
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column - Profile Presentation Frame */}
+          <div className="relative animate-fade-in animation-delay-300 overflow-visible">
+            <div className="relative w-full max-w-[18rem] sm:max-w-sm md:max-w-md mx-auto">
+              <div
+                className="absolute inset-0 
+              rounded-3xl bg-gradient-to-br 
+              from-primary/30 via-transparent 
+              to-primary/10 blur-2xl animate-pulse"
+              />
+              <div className="relative glass rounded-3xl p-2 glow-border">
+                <img
+                  src="/profile-photo.jpg"
+                  alt="Hitesh Kumar Parida"
+                  className="w-full aspect-[4/5] object-cover object-center rounded-2xl"
+                />
+
+                {/* Floating Availability Tag */}
+                <div className="absolute -bottom-4 right-2 sm:-right-4 glass rounded-xl px-4 py-3 animate-float">
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                    <span className="text-sm font-medium">
+                      Available for work
+                    </span>
+                  </div>
+                </div>
+
+                {/* Performance Stats Badge -> Updated to reflect your CGPA */}
+                <div className="absolute -top-4 left-2 sm:-left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
+                  <div className="text-2xl font-bold text-primary">9.35</div>
+                  <div className="text-xs text-muted-foreground">
+                    Cumulative CGPA
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Integration of the custom React Bits LogoLoop component wrapper */}
+        <div className="mt-36 animate-fade-in animation-delay-600">
+          <p className="text-sm text-muted-foreground mb-10 text-center uppercase tracking-widest font-medium">
+            Technologies I work with
+          </p>
+          
+          <div className="relative max-w-5xl mx-auto py-4">
+            <LogoLoop
+              logos={techLogos}
+              speed={50}                 
+              direction="left"
+              logoHeight={44}             // Set icon base height
+              gap={64}                    
+              pauseOnHover={true}         
+              scaleOnHover={true}         
+              fadeOut={true}              
+              fadeOutColor="transparent"  
+              ariaLabel="Technical Stack Marquee Loop"
+              
+              // 2. Add the custom renderItem prop to structure the icon + text vertically
+              renderItem={(item) => (
+                <div className="flex flex-col items-center justify-center gap-3 text-center group">
+                  {/* Icon wrapper */}
+                  <div className="text-slate-700 dark:text-muted-foreground/70 group-hover:text-primary transition-colors duration-300">
+                    {item.node}
+                  </div>
+                  {/* Label typography beneath the icon */}
+                  <span className="text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground/50 group-hover:text-foreground transition-colors duration-300">
+                    {item.title}
+                  </span>
+                </div>
+              )}
+            />
+          </div>
+        </div>
+
+      </div>
+
+      {/* Down Navigation Arrow indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in animation-delay-800">
+        <a
+          href="#about"
+          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
+        >
+          <span className="text-xs uppercase tracking-wider">Scroll</span>
+          <ChevronDown className="w-6 h-6 animate-bounce" />
+        </a>
+      </div>
+    </section>
+  );
+};

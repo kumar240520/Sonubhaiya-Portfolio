@@ -1,0 +1,23 @@
+export const profile = {
+  name: "Hitesh Kumar Parida",
+  initials: "HK",
+  email: "hiteshkumarparida24@gmail.com",
+  phone: "+91 8269812521",
+  phoneHref: "tel:+918269812521",
+  location: "Indore, MP",
+  locationHref: "https://www.google.com/maps/search/?api=1&query=Indore%2C%20MP",
+  github: "https://github.com/kumar240520",
+  linkedin: "https://www.linkedin.com/in/hitesh-kumar-203268206",
+  resume: "/resume-final.pdf",
+};
+
+export const projectLinks = {
+  edusure: {
+    live: "https://edusure-five.vercel.app/",
+    github: "https://github.com/kumar240520",
+  },
+  udanSmart: {
+    live: "https://github.com/kumar240520/Udaan-A-smart-student-Tool",
+    github: "https://github.com/kumar240520/Udaan-A-smart-student-Tool",
+  },
+};
