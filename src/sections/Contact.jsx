@@ -113,9 +113,9 @@ export const Contact = () => {
           </p>
         </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
-          <Reveal className="glass p-8 rounded-3xl border border-primary/30" direction="left" delay={120}>
-            <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 max-w-5xl mx-auto">
+          <Reveal className="glass p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-primary/30" direction="left" delay={120}>
+            <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
@@ -213,19 +213,19 @@ export const Contact = () => {
           </Reveal>
 
           {/* Contact Info */}
-          <Reveal className="space-y-6" direction="right" delay={220}>
-            <div className="glass rounded-3xl p-8">
-              <h3 className="text-xl font-semibold mb-6">
+          <Reveal className="space-y-4 sm:space-y-6" direction="right" delay={220}>
+            <div className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-8">
+              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Contact Information
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {contactInfo.map((item, i) => (
                   <a
                     key={i}
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
+                    className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-surface transition-colors group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <item.icon className="w-5 h-5 text-primary" />
@@ -242,8 +242,8 @@ export const Contact = () => {
             </div>
 
             {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
+            <div className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-primary/30">
+              <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                 <span className="font-medium">Currently Available</span>
               </div>

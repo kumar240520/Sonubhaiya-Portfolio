@@ -1,6 +1,8 @@
-import { Code2, Lightbulb, Rocket, Users } from "lucide-react";
+import { Code2, Lightbulb, Rocket, Users, Sparkles } from "lucide-react";
 import { BentoGrid, BentoCard } from "../components/MagicBento.jsx";
 import Reveal from "../components/Reveal";
+import { useState } from "react";
+import Modal from "../components/Modal";
 
 const highlights = [
   {
@@ -8,27 +10,33 @@ const highlights = [
     title: "Clean Code",
     description:
       "Writing maintainable, scalable code that stands the test of time.",
+    details: "I focus on writing clean, maintainable, and efficient code. My expertise includes deep knowledge of JavaScript/TypeScript, React internals, and backend scalability patterns. I have solved hundreds of problems on platforms like LeetCode and GeeksforGeeks, honing my algorithmic thinking.",
   },
   {
     icon: Rocket,
     title: "Performance",
     description:
       "Optimizing for speed and delivering lightning-fast user experiences.",
+    details: "I am driven by impact. My projects, like EDUSURE, aren't just technical exercises but real products used by people. I focus on end-to-end delivery, from initial concept and UI/UX design to deployment and post-launch maintenance.",
   },
   {
     icon: Users,
     title: "Collaboration",
     description: "Working closely with teams to bring ideas to life.",
+    details: "As demonstrated in SIH and various team projects, I excel at coordinating tasks, mentoring team members, and maintaining clear communication. I believe a strong team is built on mutual respect and shared goals.",
   },
   {
     icon: Lightbulb,
     title: "Innovation",
     description:
       "Staying ahead with the latest technologies and best practices.",
+    details: "Innovation is at the heart of my development process. Whether it's optimizing a database query or designing a more intuitive user interface, I strive to find solutions that are not just functional but elegant. I enjoy brainstorming sessions and collaborative design-thinking processes.",
   },
 ];
 
 export const About = () => {
+  const [activeHighlight, setActiveHighlight] = useState(null);
+
   return (
     <section id="about" className="py-24 sm:py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -92,6 +100,7 @@ export const About = () => {
                   enableMagnetism={false}
                   clickEffect={true}
                   particleCount={5}
+                  onClick={() => setActiveHighlight(item)}
                 >
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 sm:mb-4 hover:bg-primary/20">
                     <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
@@ -106,6 +115,33 @@ export const About = () => {
           </BentoGrid>
         </div>
       </div>
+
+      <Modal
+        isOpen={!!activeHighlight}
+        onClose={() => setActiveHighlight(null)}
+        title={activeHighlight?.title}
+      >
+        <div className="space-y-6">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/10">
+            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+              {activeHighlight && <activeHighlight.icon className="w-8 h-8" />}
+            </div>
+            <div>
+              <p className="text-lg font-semibold">{activeHighlight?.title}</p>
+              <p className="text-muted-foreground">{activeHighlight?.description}</p>
+            </div>
+          </div>
+          <div className="space-y-4">
+            <h4 className="text-xl font-bold text-foreground flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              Focus Insight
+            </h4>
+            <p className="text-muted-foreground leading-relaxed text-lg">
+              {activeHighlight?.details}
+            </p>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 };

@@ -98,6 +98,11 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
           ? `translate3d(0, ${-offsetRef.current}px, 0)`
           : `translate3d(${-offsetRef.current}px, 0, 0)`;
         track.style.transform = transformValue;
+        
+        // Ensure the track is promoted to a composite layer
+        if (track.style.willChange !== 'transform') {
+          track.style.willChange = 'transform';
+        }
       }
 
       rafRef.current = requestAnimationFrame(animate);

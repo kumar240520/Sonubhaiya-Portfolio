@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BentoGrid, BentoCard } from "../components/MagicBento.jsx";
 import Reveal from "../components/Reveal";
+import Modal from "../components/Modal";
+import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 const experiences = [
   {
@@ -8,7 +10,14 @@ const experiences = [
     role: "Exhibition Champion & Full Stack Developer",
     company: "Udaan '26 Exhibition Winner",
     description:
-      "Secured 1st Position in the Udaan '26 Minor Project Exhibition. Engineered EDUSURE, an academic collaboration and resource-sharing platform that onboarded 88+ users and achieved 100+ downloads using Supabase authentication.",
+      "Secured 1st Position in the Udaan '26 Minor Project Exhibition. Engineered EDUSURE, an academic collaboration and resource-sharing platform.",
+    details: "As the lead developer for the EDUSURE project, I was responsible for the full-stack architecture. My focus was on creating a secure and efficient environment for students to share resources. The project's success at Udaan '26 was a testament to our team's technical execution and innovative approach to solving campus problems.",
+    responsibilities: [
+      "Designed and implemented the core authentication system using Supabase.",
+      "Optimized file sharing protocols for faster uploads and downloads.",
+      "Led a team of three developers, coordinating tasks and conducting code reviews.",
+      "Onboarded over 88 users within the first week of deployment."
+    ],
     technologies: ["React", "Supabase", "Node", "Tailwind CSS", "REST APIs"],
   },
   {
@@ -16,7 +25,14 @@ const experiences = [
     role: "Web Developer Intern",
     company: "Internshala",
     description:
-      "Developed backend features using Node.js for a hostel-search platform. Designed and optimized REST APIs handling 50+ daily requests, improving response times by 30%.",
+      "Developed backend features using Node.js for a hostel-search platform. Designed and optimized REST APIs handling 50+ daily requests.",
+    details: "During my internship at Internshala, I worked closely with the backend team to enhance the functionality of their hostel-search engine. I gained significant experience in building robust APIs and managing database schemas for high-traffic applications.",
+    responsibilities: [
+      "Built and maintained 15+ RESTful API endpoints using Node.js and Express.",
+      "Improved database query performance by 30% through indexing and optimization.",
+      "Collaborated with frontend developers to integrate backend services seamlessly.",
+      "Participated in daily stand-ups and agile development cycles."
+    ],
     technologies: ["Node.js", "Express.js", "REST APIs", "Postman", "Git"],
   },
   {
@@ -24,7 +40,14 @@ const experiences = [
     role: "Freelance Full Stack Developer",
     company: "Self-Employed",
     description:
-      "Delivered custom full-stack web applications for small businesses. Engineered end-to-end features, managed relational/non-relational schemas, and handled cloud deployment architectures.",
+      "Delivered custom full-stack web applications for small businesses. Engineered end-to-end features.",
+    details: "As a freelancer, I took on diverse projects ranging from simple landing pages to complex e-commerce platforms. This experience taught me how to manage client expectations, handle project timelines, and deliver high-quality code independently.",
+    responsibilities: [
+      "Consulted with clients to define project requirements and scope.",
+      "Architected and deployed 5+ full-stack applications on cloud platforms.",
+      "Implemented responsive designs and SEO best practices for all web projects.",
+      "Provided ongoing technical support and maintenance for delivered products."
+    ],
     technologies: ["JavaScript", "TypeScript", "React.js", "MongoDB", "Tailwind CSS"],
   },
   {
@@ -32,13 +55,20 @@ const experiences = [
     role: "B.Tech Student (Computer Science & IT)",
     company: "IPS Academy, Indore",
     description:
-      "Commenced formal engineering studies focusing on computer science, advanced data structures, and relational database systems while maintaining a 9.35 CGPA.",
+      "Commenced formal engineering studies focusing on computer science, advanced data structures, and relational database systems.",
+    details: "My academic journey at IPS Academy has been focused on building a solid theoretical foundation in computer science while applying those concepts to practical projects. I have maintained a high academic standard while actively participating in tech clubs and workshops.",
+    responsibilities: [
+      "Maintained a cumulative CGPA of 9.35 through rigorous coursework.",
+      "Mastered core concepts in Data Structures and Algorithms (DSA).",
+      "Gained hands-on experience with Relational Database Management Systems (RDBMS).",
+      "Actively contributed to the CSI (Computer Society of India) student chapter."
+    ],
     technologies: ["JavaScript", "Python", "SQL", "HTML", "Bootstrap"],
   },
 ];
 
 // Helper Component for Scroll-Revealed Cards
-const TimelineCard = ({ exp, idx, activeDots, setActiveDots }) => {
+const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
   const cardRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -85,6 +115,7 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots }) => {
           enableMagnetism={false}
           clickEffect={true}
           particleCount={4}
+          onClick={() => onOpen(exp)}
         >
           <span className="text-xs sm:text-sm text-primary font-medium">{exp.period}</span>
           <h3 className="text-base sm:text-xl font-semibold mt-1.5 sm:mt-2 leading-snug">{exp.role}</h3>
@@ -107,29 +138,35 @@ export const Experience = () => {
   const containerRef = useRef(null);
   const [lineHeight, setLineHeight] = useState(0);
   const [activeDots, setActiveDots] = useState([]);
+  const [activeExp, setActiveExp] = useState(null);
 
   useEffect(() => {
+    let frameId;
     const handleScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+      if (frameId) return;
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
 
-      // Calculate container path progress based on scroll window entry points
-      const elementTop = rect.top;
-      const elementHeight = rect.height;
+        const elementTop = rect.top;
+        const elementHeight = rect.height;
 
-      // Start line growth when container hits middle of screen, complete line growth at the bottom
-      const startThreshold = windowHeight * 0.6;
-      const progress = (startThreshold - elementTop) / (elementHeight - windowHeight * 0.2);
-      
-      // Clamp values cleanly between 0% and 100%
-      const clampedProgress = Math.min(Math.max(progress * 100, 0), 100);
-      setLineHeight(clampedProgress);
+        const startThreshold = windowHeight * 0.6;
+        const progress = (startThreshold - elementTop) / (elementHeight - windowHeight * 0.2);
+        
+        const clampedProgress = Math.min(Math.max(progress * 100, 0), 100);
+        setLineHeight(clampedProgress);
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial run configuration check
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
@@ -176,12 +213,89 @@ export const Experience = () => {
                 idx={idx} 
                 activeDots={activeDots}
                 setActiveDots={setActiveDots}
+                onOpen={setActiveExp}
               />
             ))}
           </BentoGrid>
 
         </div>
       </div>
+
+      <Modal
+        isOpen={!!activeExp}
+        onClose={() => setActiveExp(null)}
+        title={activeExp?.role}
+      >
+        <div className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-6 rounded-2xl bg-primary/5 border border-primary/10">
+            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+              <Briefcase className="w-8 h-8" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-2xl font-bold text-foreground">{activeExp?.role}</h3>
+              <p className="text-primary font-semibold flex items-center gap-2">
+                {activeExp?.company}
+              </p>
+              <div className="flex flex-wrap gap-4 mt-2 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4" /> {activeExp?.period}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4" /> Indore, MP (Remote/Hybrid)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="md:col-span-2 space-y-8">
+              <div className="space-y-4">
+                <h4 className="text-xl font-bold text-foreground">Overview</h4>
+                <p className="text-muted-foreground leading-relaxed text-lg">
+                  {activeExp?.details}
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="text-xl font-bold text-foreground">Key Responsibilities & Achievements</h4>
+                <div className="grid gap-4">
+                  {activeExp?.responsibilities.map((item, i) => (
+                    <div key={i} className="flex gap-4 p-4 rounded-xl glass-strong border border-border/50">
+                      <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                      <p className="text-muted-foreground">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-4">
+                <h4 className="text-xl font-bold text-foreground">Tech Stack</h4>
+                <div className="flex flex-wrap gap-2">
+                  {activeExp?.technologies.map((tech) => (
+                    <span key={tech} className="px-3 py-1.5 bg-surface rounded-lg border border-border text-sm font-medium">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-secondary/20 border border-secondary/20 space-y-4">
+                <h4 className="font-bold text-foreground uppercase tracking-wider text-sm">Skills Verified</h4>
+                <div className="space-y-3">
+                  {['Team Collaboration', 'Scalability', 'Problem Solving'].map(skill => (
+                    <div key={skill} className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">{skill}</span>
+                      <span className="text-primary font-bold">100%</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 };

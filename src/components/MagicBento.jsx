@@ -37,7 +37,8 @@ export const BentoCard = ({
   clickEffect = true,
   enableMagnetism = true,
   enableStars = true,
-  enableBorderGlow = true
+  enableBorderGlow = true,
+  onClick
 }) => {
   const cardRef = useRef(null);
   const particlesRef = useRef([]);
@@ -128,8 +129,9 @@ export const BentoCard = ({
   useEffect(() => {
     if (disableAnimations || !cardRef.current) return;
     const element = cardRef.current;
-    const hasPointerEffects = enableTilt || enableMagnetism;
-    const hasHoverParticles = enableStars && particleCount > 0;
+    const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const hasPointerEffects = (enableTilt || enableMagnetism) && !isTouchDevice;
+    const hasHoverParticles = enableStars && particleCount > 0 && !isTouchDevice;
 
     const handleMouseEnter = () => {
       isHoveredRef.current = true;
@@ -174,6 +176,10 @@ export const BentoCard = ({
     };
 
     const handleClick = e => {
+      if (onClick) {
+        onClick();
+        return; // Prioritize modal speed over ripple animation
+      }
       if (!clickEffect) return;
       const rect = element.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -197,7 +203,7 @@ export const BentoCard = ({
     if (hasPointerEffects) {
       element.addEventListener('mousemove', handleMouseMove);
     }
-    if (clickEffect) {
+    if (clickEffect || onClick) {
       element.addEventListener('click', handleClick);
     }
 
@@ -211,14 +217,14 @@ export const BentoCard = ({
       }
       clearAllParticles();
     };
-  }, [animateParticles, clearAllParticles, disableAnimations, enableTilt, enableMagnetism, enableStars, clickEffect, glowColor, particleCount]);
+  }, [animateParticles, clearAllParticles, disableAnimations, enableTilt, enableMagnetism, enableStars, clickEffect, glowColor, particleCount, onClick]);
 
   const baseClassName = `magic-bento-card magic-bento-card--text-autohide ${enableBorderGlow ? 'magic-bento-card--border-glow' : ''} ${className}`;
 
   return (
     <div
       ref={cardRef}
-      className={`${baseClassName} particle-container`}
+      className={`${baseClassName} particle-container cursor-pointer`}
       style={{ ...style, position: 'relative', '--glow-color': glowColor }}
     >
       {children}
@@ -245,7 +251,7 @@ const GlobalSpotlight = ({ gridRef, disableAnimations = false, spotlightRadius, 
     const updateSpotlight = () => {
       const e = latestEvent;
       frameId = null;
-      if (!gridRef.current) return;
+      if (!gridRef.current || !e) return;
 
       const cards = gridRef.current.querySelectorAll('.magic-bento-card');
 
@@ -262,8 +268,7 @@ const GlobalSpotlight = ({ gridRef, disableAnimations = false, spotlightRadius, 
         updateCardGlowProperties(card, e.clientX, e.clientY, glowIntensity, spotlightRadius);
       });
 
-      spotlight.style.left = `${e.clientX}px`;
-      spotlight.style.top = `${e.clientY}px`;
+      spotlight.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
       const targetOpacity = minDistance <= proximity ? 0.8 : minDistance <= fadeDistance ? ((fadeDistance - minDistance) / (fadeDistance - proximity)) * 0.8 : 0;
       spotlight.style.opacity = targetOpacity.toString();
     };

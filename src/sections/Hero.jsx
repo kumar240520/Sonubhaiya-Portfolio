@@ -5,10 +5,17 @@ import {
   Github,
   Linkedin,
   Download,
+  Terminal,
+  Cpu,
+  Globe,
+  Database,
+  Grid
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 import LogoLoop from "../components/LogoLoop"; // Adjust path to wherever your LogoLoop component is saved
 import { profile } from "../data/profile";
+import { useState } from "react";
+import Modal from "../components/Modal";
 
 // React Icons imports for the technical mapping array
 import { 
@@ -33,23 +40,23 @@ import {
 
 // Grouping technical skills as proper objects for the custom LogoLoop structure
 const techLogos = [
-  { node: <SiJavascript />, title: "JavaScript" },
-  { node: <SiTypescript />, title: "TypeScript" },
-  { node: <SiPython />, title: "Python" },
-  { node: <SiReact />, title: "React.js" },
-  { node: <SiHtml5 />, title: "HTML5" },
-  { node: <SiTailwindcss />, title: "Tailwind CSS" },
-  { node: <SiBootstrap />, title: "Bootstrap" },
-  { node: <SiNodedotjs />, title: "Node.js" },
-  { node: <SiExpress />, title: "Express.js" },
-  { node: <SiMongodb />, title: "MongoDB" },
-  { node: <SiPostgresql />, title: "SQL" },
-  { node: <SiSupabase />, title: "Supabase" },
-  { node: <SiGit />, title: "Git" },
-  { node: <SiGithub />, title: "GitHub" },
-  { node: <SiPostman />, title: "Postman" },
-  { node: <SiVercel />, title: "Vercel" },
-  { node: <SiNetlify />, title: "Netlify" },
+  { node: <SiJavascript />, title: "JavaScript", category: "Language" },
+  { node: <SiTypescript />, title: "TypeScript", category: "Language" },
+  { node: <SiPython />, title: "Python", category: "Language" },
+  { node: <SiReact />, title: "React.js", category: "Frontend" },
+  { node: <SiHtml5 />, title: "HTML5", category: "Frontend" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", category: "Frontend" },
+  { node: <SiBootstrap />, title: "Bootstrap", category: "Frontend" },
+  { node: <SiNodedotjs />, title: "Node.js", category: "Backend" },
+  { node: <SiExpress />, title: "Express.js", category: "Backend" },
+  { node: <SiMongodb />, title: "MongoDB", category: "Database" },
+  { node: <SiPostgresql />, title: "SQL", category: "Database" },
+  { node: <SiSupabase />, title: "Supabase", category: "Backend/DB" },
+  { node: <SiGit />, title: "Git", category: "Tools" },
+  { node: <SiGithub />, title: "GitHub", category: "Tools" },
+  { node: <SiPostman />, title: "Postman", category: "Tools" },
+  { node: <SiVercel />, title: "Vercel", category: "Tools" },
+  { node: <SiNetlify />, title: "Netlify", category: "Tools" },
 ];
 
 const floatingParticles = Array.from({ length: 30 }, (_, i) => {
@@ -63,6 +70,8 @@ const floatingParticles = Array.from({ length: 30 }, (_, i) => {
 });
 
 export const Hero = () => {
+  const [showAllTech, setShowAllTech] = useState(false);
+
   return (
     <section className="relative min-h-screen flex items-center overflow-x-hidden overflow-y-visible">
       {/* Background Graphic Grid */}
@@ -194,9 +203,17 @@ export const Hero = () => {
 
         {/* Integration of the custom React Bits LogoLoop component wrapper */}
         <div className="mt-36 animate-fade-in animation-delay-600">
-          <p className="text-sm text-muted-foreground mb-10 text-center uppercase tracking-widest font-medium">
-            Technologies I work with
-          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
+              Technologies I work with
+            </p>
+            <button 
+              onClick={() => setShowAllTech(true)}
+              className="px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center gap-2"
+            >
+              <Grid className="w-3.5 h-3.5" /> All Tech
+            </button>
+          </div>
           
           <div className="relative max-w-5xl mx-auto py-4">
             <LogoLoop
@@ -229,6 +246,46 @@ export const Hero = () => {
         </div>
 
       </div>
+
+      <Modal
+        isOpen={showAllTech}
+        onClose={() => setShowAllTech(false)}
+        title="Technical Arsenal"
+      >
+        <div className="space-y-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            {techLogos.map((tech, i) => (
+              <div key={i} className="flex flex-col items-center gap-3 p-6 rounded-2xl glass-strong border border-border/50 hover:border-primary/50 transition-all group">
+                <div className="text-4xl text-muted-foreground group-hover:text-primary transition-colors transform group-hover:scale-110 duration-300">
+                  {tech.node}
+                </div>
+                <div className="text-center">
+                  <p className="font-bold text-foreground text-sm">{tech.title}</p>
+                  <span className="text-[0.65rem] text-muted-foreground uppercase tracking-tighter">{tech.category}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
+              <Terminal className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Languages</h4>
+              <p className="text-sm text-muted-foreground">JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
+              <Cpu className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Frameworks</h4>
+              <p className="text-sm text-muted-foreground">React 19, Node.js, Express, FastAPI, Tailwind CSS, Bootstrap</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
+              <Database className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Infrastructure</h4>
+              <p className="text-sm text-muted-foreground">MongoDB, PostgreSQL, Supabase, Git, Postman, Vercel, Netlify</p>
+            </div>
+          </div>
+        </div>
+      </Modal>
 
       {/* Down Navigation Arrow indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in animation-delay-800">
