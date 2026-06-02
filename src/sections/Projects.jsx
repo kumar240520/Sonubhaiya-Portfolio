@@ -56,8 +56,8 @@ const projects = [
     ],
     image: "/projects/project3.png",
     tags: ["React.js", "TypeScript", "Node.js", "Tailwind CSS", "JWT Auth"],
-    link: profile.github,
-    github: profile.github,
+    link: projectLinks.resumate.live,
+    github: projectLinks.resumate.github,
   },
 ];
 

@@ -247,7 +247,7 @@ export const Contact = () => {
             <div className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 border border-primary/30 overflow-hidden">
               <div className="flex items-center gap-3 mb-4 sm:mb-8">
                 <span className="w-3 h-3 sm:w-4 sm:h-4 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
-                <span className="font-bold text-base sm:text-xl text-foreground">Currently Available</span>
+                <span className="font-bold text-base sm:text-xl text-foreground">Available</span>
               </div>
               <p className="text-muted-foreground text-sm sm:text-lg leading-relaxed">
                 I'm currently open to new opportunities and exciting projects.

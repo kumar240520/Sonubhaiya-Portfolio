@@ -81,9 +81,9 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
           setActiveDots((prev) => [...new Set([...prev, idx])]);
         }
       },
-      { 
+      {
         rootMargin: "-20% 0px -20% 0px", // Triggers when item reaches the middle container window
-        threshold: 0.2 
+        threshold: 0.2
       }
     );
 
@@ -94,15 +94,13 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
   return (
     <div
       ref={cardRef}
-      className={`relative grid md:grid-cols-2 gap-5 sm:gap-8 transition-all duration-1000 transform ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
-      }`}
+      className={`relative grid md:grid-cols-2 gap-5 sm:gap-8 transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+        }`}
     >
       {/* Timeline Dot Indicator */}
-      <div 
-        className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${
-          activeDots.includes(idx) ? "bg-primary scale-125 shadow-[0_0_15px_rgba(32,178,166,1)]" : "bg-muted-foreground/30"
-        }`}
+      <div
+        className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${activeDots.includes(idx) ? "bg-primary scale-125 shadow-[0_0_15px_rgba(32,178,166,1)]" : "bg-muted-foreground/30"
+          }`}
       />
 
       {/* Card Wrapper placement configuration */}
@@ -155,7 +153,7 @@ export const Experience = () => {
 
         const startThreshold = windowHeight * 0.6;
         const progress = (startThreshold - elementTop) / (elementHeight - windowHeight * 0.2);
-        
+
         const clampedProgress = Math.min(Math.max(progress * 100, 0), 100);
         setLineHeight(clampedProgress);
       });
@@ -189,12 +187,12 @@ export const Experience = () => {
 
         {/* Dynamic Interactive Timeline */}
         <div ref={containerRef} className="relative min-h-[400px]">
-          
+
           {/* Background Tracking Route Line Container */}
           <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-muted-foreground/10 md:-translate-x-1/2" />
-          
+
           {/* Active Revealing Laser Line Indicator */}
-          <div 
+          <div
             style={{ height: `${lineHeight}%` }}
             className="absolute left-0 md:left-1/2 top-0 w-[2px] bg-gradient-to-b from-primary via-primary/80 to-highlight md:-translate-x-1/2 shadow-[0_0_15px_rgba(32,178,166,0.6)] transition-all duration-300 ease-out"
           />
@@ -207,10 +205,10 @@ export const Experience = () => {
             glowColor="32, 178, 166"
           >
             {experiences.map((exp, idx) => (
-              <TimelineCard 
-                key={idx} 
-                exp={exp} 
-                idx={idx} 
+              <TimelineCard
+                key={idx}
+                exp={exp}
+                idx={idx}
                 activeDots={activeDots}
                 setActiveDots={setActiveDots}
                 onOpen={setActiveExp}
@@ -284,10 +282,15 @@ export const Experience = () => {
               <div className="p-6 rounded-2xl bg-secondary/20 border border-secondary/20 space-y-4">
                 <h4 className="font-bold text-foreground uppercase tracking-wider text-sm">Skills Verified</h4>
                 <div className="space-y-3">
-                  {['Team Collaboration', 'Scalability', 'Problem Solving'].map(skill => (
-                    <div key={skill} className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">{skill}</span>
-                      <span className="text-primary font-bold">100%</span>
+                  {[
+                    { name: 'Team Collaboration', score: '90%' },
+                    { name: 'Scalability', score: '88%' },
+                    { name: 'Problem Solving', score: '92%' },
+                    { name: 'innovative', score: '82%' }
+                  ].map(skill => (
+                    <div key={skill.name} className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">{skill.name}</span>
+                      <span className="text-primary font-bold">{skill.score}</span>
                     </div>
                   ))}
                 </div>

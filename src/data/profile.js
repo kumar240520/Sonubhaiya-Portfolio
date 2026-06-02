@@ -20,4 +20,8 @@ export const projectLinks = {
     live: "https://udaan-smart-campus-connect.lovable.app/dashboard",
     github: "https://github.com/kumar240520/Udaan-A-smart-student-Tool",
   },
+  resumate: {
+    live: "https://resumate-ai-mate.vercel.app/",
+    github: "https://github.com/kumar240520/resumate-ai-mate.git",
+  },
 };

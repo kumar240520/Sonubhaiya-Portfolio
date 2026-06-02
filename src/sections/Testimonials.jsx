@@ -194,12 +194,6 @@ export const Achievements = () => {
                   <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Issuer Authority</p>
                   <p className="font-semibold text-foreground">National Level (CSI/NPTEL/SIH)</p>
                 </div>
-
-                <div className="pt-4 border-t border-border">
-                  <button className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary text-white hover:bg-primary/90 transition-all font-semibold">
-                    View Certificate <ExternalLink className="w-4 h-4" />
-                  </button>
-                </div>
               </div>
             </div>
           </div>
