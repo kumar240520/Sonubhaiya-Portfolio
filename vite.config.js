@@ -39,6 +39,11 @@ const contactApiDevPlugin = () => ({
       }
 
       try {
+        const env = loadEnv(server.config.mode || "development", __dirname, "");
+        if (env.MAIL_USER) process.env.MAIL_USER = env.MAIL_USER;
+        if (env.MAIL_PASS) process.env.MAIL_PASS = env.MAIL_PASS;
+        if (env.CONTACT_TO) process.env.CONTACT_TO = env.CONTACT_TO;
+
         const body = await readJsonBody(req);
         const result = await sendContactMail(body);
         res.statusCode = result.status;

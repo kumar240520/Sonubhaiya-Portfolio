@@ -9,36 +9,53 @@ import Modal from "../components/Modal";
 
 const projects = [
   {
+    title: "ECOSENSE",
+    description:
+      "AI-Powered Institutional Decarbonization Platform. Built a full-stack carbon tracking platform covering 3 GHG scopes and 6 emission categories. Engineered a deterministic GHG engine using 6 weighted metrics to generate explainable 0–100 scores.",
+    details: "ECOSENSE is an institutional decarbonization platform designed to quantify and reduce carbon footprints across complex organizations. It covers Scope 1, 2, and 3 GHG emissions across 6 major categories. The deterministic calculation engine evaluates organizational data through 6 weighted metrics to deliver explainable 0–100 sustainability scores.",
+    features: [
+      "3 GHG Scopes Carbon Tracking",
+      "6 Emission Categories Mapping",
+      "Deterministic GHG Calculation Engine",
+      "6 Weighted Sustainability Metrics",
+      "Explainable 0–100 Scoring Dashboard"
+    ],
+    image: "/projects/project4.png",
+    tags: ["React", "Node.js", "Express", "Supabase"],
+    link: projectLinks.ecosense.live,
+    github: projectLinks.ecosense.github,
+  },
+  {
     title: "EDUSURE",
     description:
-      "Secured 1st Position in Udaan '26 Minor Project Exhibition. Built a centralized academic resource-sharing platform improving student collaboration. Onboarded 88+ users with 100+ downloads in early stage. Implemented Supabase authentication and database for secure data management, and developed approval workflows and a coin-based reward system.",
-    details: "EDUSURE is a comprehensive academic resource hub designed to eliminate fragmentation in study materials. It leverages Supabase for real-time database updates and secure user authentication. The platform includes a unique 'coin-based' reward system to incentivize students to contribute high-quality notes and resources. During its pilot phase at IPS Academy, it saw rapid adoption and positive feedback from both students and faculty.",
+      "Student Resource & Collaboration Platform. Implemented resource approval workflows supporting 100+ users across the platform. Built a coin-based reward system for a platform reaching 200+ downloads.",
+    details: "EDUSURE is a centralized academic resource hub designed to eliminate fragmentation in study materials. Secured 1st Position in Udaan '26 Minor Project Exhibition. Features real-time resource approval workflows, Supabase authentication, and a coin-based reward system to incentivize high-quality note contributions.",
     features: [
-      "Secure Supabase Authentication",
-      "Real-time Resource Sharing",
-      "Coin-based Reward Mechanism",
-      "Admin Approval Workflows",
-      "Search & Categorization System"
+      "Resource Approval Workflows for 100+ Users",
+      "Coin-based Reward System (200+ Downloads)",
+      "Secure Supabase Authentication & Storage",
+      "Categorized Resource Search & Sharing",
+      "Faculty & Admin Moderation Panel"
     ],
     image: "/projects/project1.png",
-    tags: ["React", "Supabase", "Node", "Tailwind CSS", "REST APIs"],
+    tags: ["React", "Supabase", "Node.js", "Tailwind CSS", "REST APIs"],
     link: projectLinks.edusure.live,
     github: projectLinks.edusure.github,
   },
   {
     title: "UDAN Smart",
     description:
-      "Developed an automated QR + geofencing attendance system supporting 300+ students per session across 10+ classes. Integrated facial recognition APIs with 95% accuracy and built a real-time dashboard managing attendance to eliminate manual tracking overhead.",
-    details: "Udaan Smart solves the long-standing problem of manual attendance tracking in large classrooms. By combining geofencing with unique encrypted QR codes and secondary facial recognition, the system ensures 99.9% attendance integrity. The real-time dashboard provides faculty with instant insights into student engagement and attendance trends, significantly reducing administrative workload.",
+      "Automated Attendance System. Built QR and geofencing attendance for 300+ students/session across 10+ classes. Integrated facial recognition APIs achieving 95% accuracy for real-time attendance verification.",
+    details: "UDAN Smart eliminates manual attendance overhead in educational institutions. Combines geofence-bound QR scanning with secondary facial recognition APIs (achieving 95% verification accuracy) to manage attendance for 300+ students per session across 10+ active classes.",
     features: [
-      "Geofencing-locked QR Scanning",
-      "Facial Recognition Verification",
-      "Real-time Analytics Dashboard",
-      "Automated Report Generation",
-      "Cross-platform Compatibility"
+      "QR & Geofencing Attendance System",
+      "Facial Recognition API Integration (95% Accuracy)",
+      "300+ Students/Session Across 10+ Classes",
+      "Real-time Faculty Dashboard",
+      "Automated Attendance Report Generation"
     ],
     image: "/projects/project2.png",
-    tags: ["MongoDB", "Express", "React", "Node", "API Integration"],
+    tags: ["MongoDB", "Express", "React", "Node.js", "API Integration"],
     link: projectLinks.udanSmart.live,
     github: projectLinks.udanSmart.github,
   },
@@ -46,7 +63,7 @@ const projects = [
     title: "Resumate",
     description:
       "Engineered an intelligent technical resume builder and optimization tool designed to help developers seamlessly bridge their professional profiles, skill sets, and production-ready project metrics directly into structured portfolio configurations.",
-    details: "Resumate is a specialized tool for developers who want to showcase their technical prowess beyond just a standard PDF. It allows users to input their GitHub project data and automatically generates optimized metrics for their resumes. The platform also offers suggestions for improvement based on industry standards for top-tier tech roles, helping developers stand out in a competitive job market.",
+    details: "Resumate is a specialized tool for developers who want to showcase their technical prowess beyond just a standard PDF. It allows users to input their GitHub project data and automatically generates optimized metrics for their resumes.",
     features: [
       "Dynamic Resume Builder",
       "GitHub Integration for Metrics",
@@ -67,8 +84,8 @@ export const Projects = () => {
   return (
     <section id="projects" className="py-24 sm:py-32 relative overflow-hidden">
       {/* Bg glows */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl pointer-events-none" />
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
@@ -80,11 +97,11 @@ export const Projects = () => {
             Projects that{" "}
             <TextType
               as="span"
-              text={["make an impact.", "solve problems.", "scale with purpose","made with passion"]}
+              text={["make an impact.", "solve problems.", "scale with purpose.", "made with passion."]}
               className="font-serif italic font-normal text-foreground"
-              typingSpeed={65}
+              typingSpeed={60}
               deletingSpeed={35}
-              pauseDuration={1600}
+              pauseDuration={1800}
               cursorCharacter="_"
               cursorClassName="text-primary"
               startOnVisible={true}
@@ -96,28 +113,31 @@ export const Projects = () => {
           </p>
         </Reveal>
 
-        <BentoGrid 
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch"
-          enableSpotlight={false}
-          spotlightRadius={420}
-          glowColor="32, 178, 166"
-        >
-          {projects.map((project, idx) => (
-            <Reveal key={idx} delay={idx * 200} direction="up" className="h-full">
-              <BentoCard
-                className="group project-bento-card animated-card-border rounded-2xl"
-                enableStars={false}
-                enableBorderGlow={false}
-                enableTilt={false}
-                enableMagnetism={false}
-                clickEffect={false}
-                onClick={() => setActiveProject(project)}
-              >
+        <Reveal direction="up" className="w-full">
+          <BentoGrid 
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch"
+            enableSpotlight={false}
+            spotlightRadius={420}
+            glowColor="32, 178, 166"
+          >
+            {projects.map((project, idx) => (
+              <div key={idx} className="h-full">
+                <BentoCard
+                  className="group project-bento-card animated-card-border rounded-2xl h-full"
+                  enableStars={false}
+                  enableBorderGlow={false}
+                  enableTilt={false}
+                  enableMagnetism={false}
+                  clickEffect={false}
+                  onClick={() => setActiveProject(project)}
+                >
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="relative overflow-hidden h-36 sm:h-auto sm:aspect-video rounded-t-2xl bg-surface">
                     <img
                       src={project.image}
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card/35 via-card/10 to-transparent opacity-25 dark:opacity-60" />
@@ -127,7 +147,7 @@ export const Projects = () => {
                         target="_blank"
                         rel="noreferrer noopener"
                         onClick={(e) => e.stopPropagation()}
-                        className="p-2.5 sm:p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
+                        className="p-2.5 sm:p-3 rounded-full bg-background/90 border border-border/50 text-foreground hover:bg-primary hover:text-primary-foreground transition-all"
                       >
                         <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </a>
@@ -136,7 +156,7 @@ export const Projects = () => {
                         target="_blank"
                         rel="noreferrer noopener"
                         onClick={(e) => e.stopPropagation()}
-                        className="p-2.5 sm:p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
+                        className="p-2.5 sm:p-3 rounded-full bg-background/90 border border-border/50 text-foreground hover:bg-primary hover:text-primary-foreground transition-all"
                       >
                         <Github className="w-4 h-4 sm:w-5 sm:h-5" />
                       </a>
@@ -172,9 +192,10 @@ export const Projects = () => {
                   </div>
                 </div>
               </BentoCard>
-            </Reveal>
+            </div>
           ))}
         </BentoGrid>
+      </Reveal>
       </div>
 
       <Modal

@@ -6,69 +6,70 @@ import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 const experiences = [
   {
-    period: "2026 - Present",
-    role: "Exhibition Champion & Full Stack Developer",
-    company: "Udaan '26 Exhibition Winner",
+    period: "Apr 2026 – May 2026",
+    role: "Full Stack Web Developer Intern",
+    company: "Aelyx Pvt. Ltd. • Indore, MP",
     description:
-      "Secured 1st Position in the Udaan '26 Minor Project Exhibition. Engineered EDUSURE, an academic collaboration and resource-sharing platform.",
-    details: "As the lead developer for the EDUSURE project, I was responsible for the full-stack architecture. My focus was on creating a secure and efficient environment for students to share resources. The project's success at Udaan '26 was a testament to our team's technical execution and innovative approach to solving campus problems.",
+      "Developed 5+ CRM modules for lead management and user workflows using the MERN stack. Implemented JWT role-based authentication and optimized queries, improving data load speed by 40%.",
+    details: "During my internship at Aelyx Pvt. Ltd., I took ownership of designing and implementing custom CRM features. I focused on building scalable MERN stack components, tightening application security with role-based access control, and optimizing data retrieval speeds for internal workflows.",
     responsibilities: [
-      "Designed and implemented the core authentication system using Supabase.",
-      "Optimized file sharing protocols for faster uploads and downloads.",
-      "Led a team of three developers, coordinating tasks and conducting code reviews.",
-      "Onboarded over 88 users within the first week of deployment."
+      "Developed 5+ CRM modules for lead management and user workflows using the MERN stack.",
+      "Implemented JWT role-based authentication for fine-grained user permissions.",
+      "Optimized database queries and indexes, improving data load speed by 40%.",
+      "Collaborated with backend engineers to establish robust REST API endpoints."
     ],
-    technologies: ["React", "Supabase", "Node", "Tailwind CSS", "REST APIs"],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT"],
   },
   {
-    period: "May 2025 - Aug 2025",
+    period: "May 2025 – Aug 2025",
     role: "Web Developer Intern",
-    company: "Internshala",
+    company: "Internshala • Remote",
     description:
-      "Developed backend features using Node.js for a hostel-search platform. Designed and optimized REST APIs handling 50+ daily requests.",
-    details: "During my internship at Internshala, I worked closely with the backend team to enhance the functionality of their hostel-search engine. I gained significant experience in building robust APIs and managing database schemas for high-traffic applications.",
+      "Developed backend features using Node.js for a hostel-search platform. Designed REST APIs handling 50+ daily requests, reducing response time by 30%.",
+    details: "At Internshala, I contributed to the backend ecosystem of a hostel search engine. My key focus areas were building reliable RESTful services, streamlining API data structures, and enhancing system responsiveness under daily request traffic.",
     responsibilities: [
-      "Built and maintained 15+ RESTful API endpoints using Node.js and Express.",
-      "Improved database query performance by 30% through indexing and optimization.",
-      "Collaborated with frontend developers to integrate backend services seamlessly.",
-      "Participated in daily stand-ups and agile development cycles."
+      "Developed backend features using Node.js for a hostel-search platform.",
+      "Designed and optimized REST APIs handling 50+ daily requests.",
+      "Reduced API response time by 30% through query refactoring and efficient data handling.",
+      "Participated in agile sprints, daily standups, and API integration testing."
     ],
     technologies: ["Node.js", "Express.js", "REST APIs", "Postman", "Git"],
   },
   {
-    period: "2024 - 2025",
-    role: "Freelance Full Stack Developer",
-    company: "Self-Employed",
+    period: "2026",
+    role: "Exhibition Champion & Full Stack Developer",
+    company: "Udaan '26 Exhibition Winner • EDUSURE",
     description:
-      "Delivered custom full-stack web applications for small businesses. Engineered end-to-end features.",
-    details: "As a freelancer, I took on diverse projects ranging from simple landing pages to complex e-commerce platforms. This experience taught me how to manage client expectations, handle project timelines, and deliver high-quality code independently.",
+      "Secured 1st Position in Udaan '26 Minor Project Exhibition. Engineered EDUSURE, an academic collaboration platform supporting 100+ users and 200+ downloads.",
+    details: "As lead developer of EDUSURE, I designed and deployed a full-stack resource management system. The platform features Supabase authentication, resource approval workflows, and a coin-based reward mechanism.",
     responsibilities: [
-      "Consulted with clients to define project requirements and scope.",
-      "Architected and deployed 5+ full-stack applications on cloud platforms.",
-      "Implemented responsive designs and SEO best practices for all web projects.",
-      "Provided ongoing technical support and maintenance for delivered products."
+      "Secured 1st Position in the Udaan '26 Minor Project Exhibition.",
+      "Built resource approval workflows supporting 100+ active users.",
+      "Implemented coin-based incentive system for a platform reaching 200+ downloads.",
+      "Integrated Supabase real-time database and secure file sharing."
     ],
-    technologies: ["JavaScript", "TypeScript", "React.js", "MongoDB", "Tailwind CSS"],
+    technologies: ["React.js", "Supabase", "Node.js", "Tailwind CSS", "REST APIs"],
   },
   {
-    period: "2023 - 2024",
-    role: "B.Tech Student (Computer Science & IT)",
-    company: "IPS Academy, Indore",
+    period: "2023 – Present",
+    role: "Bachelor's in Computer Science & IT (CGPA: 9.26 / 10)",
+    company: "IPS Academy • Indore, MP",
     description:
-      "Commenced formal engineering studies focusing on computer science, advanced data structures, and relational database systems.",
-    details: "My academic journey at IPS Academy has been focused on building a solid theoretical foundation in computer science while applying those concepts to practical projects. I have maintained a high academic standard while actively participating in tech clubs and workshops.",
+      "Formal engineering degree focusing on core Computer Science, Data Structures & Algorithms, and Database Management Systems.",
+    details: "Maintaining a stellar 9.26 / 10 CGPA while mastering foundational computer science principles. Solved 150+ DSA problems on LeetCode, earned NPTEL Elite DBMS Certification, and completed IBM and Internshala professional credentials.",
     responsibilities: [
-      "Maintained a cumulative CGPA of 9.35 through rigorous coursework.",
-      "Mastered core concepts in Data Structures and Algorithms (DSA).",
-      "Gained hands-on experience with Relational Database Management Systems (RDBMS).",
-      "Actively contributed to the CSI (Computer Society of India) student chapter."
+      "Maintained a high cumulative CGPA of 9.26 / 10.",
+      "Solved 150+ DSA problems across 10+ algorithmic patterns on LeetCode.",
+      "Cleared NPTEL DBMS Elite Certification (IIT Kharagpur) with 64% score.",
+      "Earned certifications in Full Stack Web Development (Internshala 2025) & SQL/Relational Databases (IBM 2025)."
     ],
-    technologies: ["JavaScript", "Python", "SQL", "HTML", "Bootstrap"],
+    technologies: ["JavaScript", "Python", "SQL", "PostgreSQL", "MongoDB", "DSA"],
   },
 ];
 
 // Helper Component for Scroll-Revealed Cards
-const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
+// Helper Component for Scroll-Revealed Cards
+const TimelineCard = ({ exp, idx, onOpen }) => {
   const cardRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -77,19 +78,17 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Turn on the timeline dot light when the card enters view
-          setActiveDots((prev) => [...new Set([...prev, idx])]);
         }
       },
       {
-        rootMargin: "-20% 0px -20% 0px", // Triggers when item reaches the middle container window
+        rootMargin: "-20% 0px -20% 0px",
         threshold: 0.2
       }
     );
 
     if (cardRef.current) observer.observe(cardRef.current);
     return () => observer.disconnect();
-  }, [idx, setActiveDots]);
+  }, []);
 
   return (
     <div
@@ -99,7 +98,7 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
     >
       {/* Timeline Dot Indicator */}
       <div
-        className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${activeDots.includes(idx) ? "bg-primary scale-125 shadow-[0_0_15px_rgba(32,178,166,1)]" : "bg-muted-foreground/30"
+        className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${isVisible ? "bg-primary scale-125 shadow-[0_0_15px_rgba(32,178,166,1)]" : "bg-muted-foreground/30"
           }`}
       />
 
@@ -107,12 +106,12 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
       <div className={`pl-6 sm:pl-8 md:pl-0 ${idx % 2 === 0 ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16"}`}>
         <BentoCard
           className="experience-bento-card animated-card-border p-4 sm:p-6 rounded-2xl transition-all duration-500"
-          enableStars={true}
+          enableStars={false}
           enableBorderGlow={true}
-          enableTilt={true}
+          enableTilt={false}
           enableMagnetism={false}
           clickEffect={true}
-          particleCount={4}
+          particleCount={0}
           onClick={() => onOpen(exp)}
         >
           <span className="text-xs sm:text-sm text-primary font-medium">{exp.period}</span>
@@ -134,8 +133,7 @@ const TimelineCard = ({ exp, idx, activeDots, setActiveDots, onOpen }) => {
 
 export const Experience = () => {
   const containerRef = useRef(null);
-  const [lineHeight, setLineHeight] = useState(0);
-  const [activeDots, setActiveDots] = useState([]);
+  const lineRef = useRef(null);
   const [activeExp, setActiveExp] = useState(null);
 
   useEffect(() => {
@@ -144,7 +142,7 @@ export const Experience = () => {
       if (frameId) return;
       frameId = requestAnimationFrame(() => {
         frameId = null;
-        if (!containerRef.current) return;
+        if (!containerRef.current || !lineRef.current) return;
         const rect = containerRef.current.getBoundingClientRect();
         const windowHeight = window.innerHeight;
 
@@ -155,7 +153,7 @@ export const Experience = () => {
         const progress = (startThreshold - elementTop) / (elementHeight - windowHeight * 0.2);
 
         const clampedProgress = Math.min(Math.max(progress * 100, 0), 100);
-        setLineHeight(clampedProgress);
+        lineRef.current.style.height = `${clampedProgress}%`;
       });
     };
 
@@ -169,7 +167,7 @@ export const Experience = () => {
 
   return (
     <section id="experience" className="py-24 sm:py-32 relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Header Block */}
@@ -193,7 +191,7 @@ export const Experience = () => {
 
           {/* Active Revealing Laser Line Indicator */}
           <div
-            style={{ height: `${lineHeight}%` }}
+            ref={lineRef}
             className="absolute left-0 md:left-1/2 top-0 w-[2px] bg-gradient-to-b from-primary via-primary/80 to-highlight md:-translate-x-1/2 shadow-[0_0_15px_rgba(32,178,166,0.6)] transition-all duration-300 ease-out"
           />
 
@@ -209,8 +207,6 @@ export const Experience = () => {
                 key={idx}
                 exp={exp}
                 idx={idx}
-                activeDots={activeDots}
-                setActiveDots={setActiveDots}
                 onOpen={setActiveExp}
               />
             ))}

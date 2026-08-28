@@ -10,7 +10,7 @@ const highlights = [
     title: "Clean Code",
     description:
       "Writing maintainable, scalable code that stands the test of time.",
-    details: "I focus on writing clean, maintainable, and efficient code. My expertise includes deep knowledge of JavaScript/TypeScript, React internals, and backend scalability patterns. I have solved hundreds of problems on platforms like LeetCode and GeeksforGeeks, honing my algorithmic thinking.",
+    details: "I focus on writing clean, maintainable, and efficient code. My expertise includes JavaScript, Python, React.js, Node.js, and backend scalability patterns. I have solved 150+ DSA problems across 10+ algorithmic patterns on LeetCode.",
   },
   {
     icon: Rocket,
@@ -61,18 +61,18 @@ export const About = () => {
 
             <Reveal delay={180} className="space-y-4 text-muted-foreground">
               <p>
-                I am a driven Software Developer focusing on scalable web applications. 
-                My passion lies in bridging clean backend engineering with highly responsive user interfaces, 
+                I am a driven Software Engineer and Full Stack Developer studying Computer Science & IT at IPS Academy Indore (CGPA: 9.26/10). 
+                My passion lies in bridging robust backend engineering with highly responsive user interfaces, 
                 turning complex system architectures into practical tools that solve tangible problems.
               </p>
               <p>
-                With depth in Python,JavaScript, TypeScript, Node.js, and modern database ecosystems like 
-                MongoDB and Supabase, I build production-ready software. Whether designing resource platforms 
-                handling real-time data flows or optimizing backend API paths, I write scalable, maintainable code.
+                With expertise across JavaScript, Python, Node.js, Express.js, React.js, and modern database ecosystems like 
+                MongoDB, SQL, PostgreSQL, and Supabase, I build production-ready software. Whether engineering AI-powered decarbonization engines, 
+                building CRM modules, or optimizing REST API performance, I deliver scalable, maintainable code.
               </p>
               <p>
-                Beyond standard development, I love exploring new technologies and deploying platforms that bring community 
-                value. I enjoy strategic thinking, public speaking, and building solutions capable of seamless real-world adoption.
+                Beyond full-stack development, I explore AI/API integrations, solve algorithmic challenges (150+ DSA problems on LeetCode), 
+                and lead tech teams in hackathons and exhibitions.
               </p>
             </Reveal>
 
@@ -84,35 +84,37 @@ export const About = () => {
           </div>
 
           {/* Right Column - Highlights */}
-          <BentoGrid
-            className="grid grid-cols-2 gap-3 sm:gap-6"
-            enableSpotlight={true}
-            spotlightRadius={320}
-            glowColor="32, 178, 166"
-          >
-            {highlights.map((item, idx) => (
-              <Reveal key={idx} delay={idx * 110} direction="right" className="h-full">
-                <BentoCard
-                  className="about-bento-card animated-card-border p-4 sm:p-6 rounded-2xl"
-                  enableStars={true}
-                  enableBorderGlow={true}
-                  enableTilt={true}
-                  enableMagnetism={false}
-                  clickEffect={true}
-                  particleCount={5}
-                  onClick={() => setActiveHighlight(item)}
-                >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 sm:mb-4 hover:bg-primary/20">
-                    <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                  </div>
-                  <h3 className="text-sm sm:text-lg font-semibold mb-2">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    {item.description}
-                  </p>
-                </BentoCard>
-              </Reveal>
-            ))}
-          </BentoGrid>
+          <Reveal direction="right" className="w-full">
+            <BentoGrid
+              className="grid grid-cols-2 gap-3 sm:gap-6"
+              enableSpotlight={true}
+              spotlightRadius={320}
+              glowColor="32, 178, 166"
+            >
+              {highlights.map((item, idx) => (
+                <div key={idx} className="h-full">
+                  <BentoCard
+                    className="about-bento-card animated-card-border p-4 sm:p-6 rounded-2xl h-full"
+                    enableStars={false}
+                    enableBorderGlow={true}
+                    enableTilt={false}
+                    enableMagnetism={false}
+                    clickEffect={true}
+                    particleCount={0}
+                    onClick={() => setActiveHighlight(item)}
+                  >
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 sm:mb-4 hover:bg-primary/20">
+                      <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                    </div>
+                    <h3 className="text-sm sm:text-lg font-semibold mb-2">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {item.description}
+                    </p>
+                  </BentoCard>
+                </div>
+              ))}
+            </BentoGrid>
+          </Reveal>
         </div>
       </div>
 

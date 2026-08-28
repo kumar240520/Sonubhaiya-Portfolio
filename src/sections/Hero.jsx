@@ -59,7 +59,7 @@ const techLogos = [
   { node: <SiNetlify />, title: "Netlify", category: "Tools" },
 ];
 
-const floatingParticles = Array.from({ length: 30 }, (_, i) => {
+const floatingParticles = Array.from({ length: 12 }, (_, i) => {
   const seed = i + 1;
   const left = (seed * 37) % 100;
   const top = (seed * 53) % 100;
@@ -272,18 +272,18 @@ export const Hero = () => {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
               <Terminal className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Languages</h4>
-              <p className="text-sm text-muted-foreground">JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3</p>
+              <h4 className="font-bold">Languages & Core</h4>
+              <p className="text-sm text-muted-foreground">JavaScript, Python, DSA, OOP, DBMS, Operating Systems, Computer Networks</p>
             </div>
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
               <Cpu className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Frameworks</h4>
-              <p className="text-sm text-muted-foreground">React 19, Node.js, Express, FastAPI, Tailwind CSS, Bootstrap</p>
+              <h4 className="font-bold">Frontend & Backend</h4>
+              <p className="text-sm text-muted-foreground">React.js, Node.js, Express.js, Tailwind CSS, Bootstrap, HTML5, JWT, API Design</p>
             </div>
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
               <Database className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Infrastructure</h4>
-              <p className="text-sm text-muted-foreground">MongoDB, PostgreSQL, Supabase, Git, Postman, Vercel, Netlify</p>
+              <h4 className="font-bold">Databases, AI & Tools</h4>
+              <p className="text-sm text-muted-foreground">MongoDB, SQL, PostgreSQL, Supabase, Google Gemini API, REST APIs, Axios, Git, GitHub, Postman, Vercel, Netlify</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { Trophy, ShieldCheck, Award, Megaphone, FileCheck, Star, Users, ExternalLink } from "lucide-react";
+import { Trophy, ShieldCheck, Award, FileCheck, Star, Users, Sparkles, Code2, GraduationCap } from "lucide-react";
 import SpotlightCard from "../components/SpotlightCard";
 import Reveal from "../components/Reveal";
 import { useState } from "react";
@@ -8,60 +8,73 @@ const dynamicItems = [
   {
     icon: <Trophy className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
     tag: "Exhibition Winner",
-    title: "Udaan '26 Minor Project",
-    description: "Secured First Position leading an engineering squad to design scalable web architectures under the Computer Society of India (CSI) national banner.",
-    metric: "1st Place CSI",
-    details: "Udaan '26 was a premier minor project exhibition where we presented EDUSURE. Our project was evaluated on innovation, technical complexity, and real-world applicability. Winning 1st place among dozens of high-quality entries was a defining moment for our team.",
+    title: "1st Position — Udaan '26 Exhibition",
+    description: "Secured First Position in Udaan '26 Minor Project Exhibition for engineering EDUSURE, a scalable academic collaboration platform.",
+    metric: "1st Place Winner",
+    details: "Udaan '26 was a minor project exhibition where we presented EDUSURE. Evaluated on innovation, technical execution, and real-world utility, our project won 1st place among top engineering entries.",
     points: [
-      "Led a team of 4 to build a production-ready academic platform.",
-      "Presented to a panel of industry experts and academic veterans.",
-      "Demonstrated real-time data handling and secure file management.",
-      "Awarded for Best UI/UX and System Architecture."
+      "Secured 1st Position in Udaan '26 Minor Project Exhibition.",
+      "Engineered resource approval workflows supporting 100+ active users.",
+      "Built a coin-based reward system reaching 200+ downloads.",
+      "Awarded for exceptional system architecture and user experience."
+    ]
+  },
+  {
+    icon: <Sparkles className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
+    tag: "Global AI Finale",
+    title: "Certificate of Excellence — IKIGAI 2026",
+    description: "Honored with Certificate of Excellence at IKIGAI 2026 (Intelligent Knowledge Integration for Global AI Innovation Finale).",
+    metric: "Global AI Finale",
+    details: "Recognized at IKIGAI 2026 for intelligent knowledge integration and innovative AI application design in the global finale event.",
+    points: [
+      "Certificate of Excellence at IKIGAI 2026 Global AI Innovation Finale.",
+      "Demonstrated intelligent knowledge integration systems.",
+      "Built AI-powered solution prototypes evaluated by global jury members.",
+      "Recognized for AI engineering and architectural design excellence."
     ]
   },
   {
     icon: <ShieldCheck className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "National Academic Credential",
-    title: "NPTEL Database Management Systems",
-    description: "Successfully certified in advanced Database Management Systems (DBMS), clearing the rigorous verification process with a final score of 64%.",
-    metric: "Score: 64%",
-    details: "The NPTEL certification in DBMS is a rigorous 12-week course provided by IIT Madras. It covers relational algebra, SQL optimization, transaction management, and concurrency control. Achieving a 64% score reflects a strong grasp of both theoretical and practical database concepts.",
+    tag: "IIT Kharagpur Credential",
+    title: "Elite DBMS Certification — NPTEL 2026",
+    description: "Earned Elite Certification in Database Management Systems from NPTEL (IIT Kharagpur) with a verified score of 64%.",
+    metric: "Score: 64% Elite",
+    details: "12-week rigorous course by IIT Kharagpur covering relational algebra, SQL optimization, transaction processing, indexing, and concurrency control.",
     points: [
-      "Completed 12 weeks of advanced relational database coursework.",
-      "Mastered complex SQL queries and normalization techniques.",
-      "Learned industrial-standard transaction and recovery protocols.",
-      "Verified credential by the Ministry of Education, India."
+      "Earned Elite Certification credential from NPTEL (IIT Kharagpur).",
+      "Achieved verified final score of 64% in advanced DBMS.",
+      "Mastered SQL query optimization, indexing, and relational schemas.",
+      "Verified by Ministry of Education, India."
     ]
   },
   {
-    icon: <Award className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "National Innovation Challenge",
-    title: "Smart India Hackathon",
-    description: "Participated in SIH and led a six-member team in November 2025, building an industry-ready smart project focused on practical real-world deployment.",
-    metric: "Team Lead | Nov 2025",
-    details: "Smart India Hackathon is a nationwide initiative to provide students with a platform to solve pressing problems. As a team lead, I coordinated a 36-hour non-stop development cycle, transforming a problem statement into a functional prototype with clear business value.",
+    icon: <Code2 className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
+    tag: "Problem Solving",
+    title: "150+ DSA Problems — LeetCode",
+    description: "Solved 150+ Data Structures & Algorithms problems across 10+ core algorithmic patterns on LeetCode.",
+    metric: "150+ Solved",
+    details: "Continuous practice in data structures and algorithmic patterns including Arrays, Two Pointers, Sliding Window, Dynamic Programming, Graphs, and Trees.",
     points: [
-      "Orchestrated a 36-hour development sprint with 6 team members.",
-      "Engineered a scalable solution for government-scale problem statements.",
-      "Managed version control and integration of diverse tech stacks.",
-      "Pitched the solution to national-level jury members."
+      "Solved 150+ algorithmic problems on LeetCode.",
+      "Covered 10+ core algorithmic problem-solving patterns.",
+      "Strong foundation in time and space complexity optimizations.",
+      "Applied algorithmic techniques to real-world software features."
     ]
   },
   {
-    icon: <Megaphone className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "Business Strategy",
-    title: "Digital & Affiliate Marketing Specialist",
-    description: "Leveraging over 6 years of deep field experience analyzing micro-demographics, optimizing consumer acquisition metrics, and mapping strategic content funnels.",
-    metric: "6+ Years Experience",
-    details: "Beyond technical engineering, I have a long-standing background in digital strategy. I specialize in consumer behavior analysis and conversion rate optimization (CRO). This dual expertise in engineering and marketing allows me to build products that are not just technically sound but also commercially viable.",
+    icon: <GraduationCap className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
+    tag: "Industry Certifications",
+    title: "Full Stack (Internshala) & SQL (IBM)",
+    description: "Certified in Full Stack Web Development by Internshala (2025) and SQL & Relational Databases by IBM (2025).",
+    metric: "IBM & Internshala",
+    details: "Verified industrial certifications covering end-to-end full-stack web applications, database schema design, and enterprise SQL query optimization.",
     points: [
-      "Managed large-scale affiliate campaigns across diverse niches.",
-      "Optimized content funnels resulting in a 25% increase in conversion.",
-      "Conducted deep data analysis on micro-demographics for targeted growth.",
-      "Mapped strategic content architectures for long-term user retention."
+      "Full Stack Web Development Certification — Internshala (2025).",
+      "SQL and Relational Databases Certification — IBM (2025).",
+      "Hands-on expertise in MERN stack development and REST APIs.",
+      "Validated relational database modeling and management techniques."
     ]
   },
-
 ];
 
 export const Achievements = () => {
@@ -90,10 +103,10 @@ export const Achievements = () => {
           </p>
         </Reveal>
 
-        <div className="max-w-6xl mx-auto">
+        <Reveal direction="up" className="max-w-6xl mx-auto w-full">
           <div className="grid grid-cols-2 gap-3 sm:gap-6">
             {dynamicItems.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 150} direction="up" className="h-full">
+              <div key={item.title} className="h-full">
                 <SpotlightCard
                   className="achievement-spotlight-card animated-card-border h-full min-h-0 p-3 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl dark:glow-border flex flex-col justify-between"
                   spotlightColor="color-mix(in srgb, var(--color-primary) 22%, transparent)"
@@ -126,10 +139,10 @@ export const Achievements = () => {
                   </div>
 
                 </SpotlightCard>
-              </Reveal>
+              </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
       </div>
 

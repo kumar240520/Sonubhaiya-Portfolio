@@ -87,12 +87,7 @@
   }
 
   section {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 500px;
-  }
-
-  #hero, section:first-of-type {
-    content-visibility: visible;
+    position: relative;
   }
 
   body {
@@ -285,6 +280,7 @@
 
   .animated-card-border::before {
     content: "";
+    display: none;
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -316,6 +312,7 @@
 
   .animated-card-border:hover::before,
   .animated-card-border:focus-within::before {
+    display: block;
     opacity: 1;
     animation: animated-border-spin 1.6s linear infinite;
   }
@@ -326,10 +323,12 @@
     -webkit-mask: none;
     mask: none;
     z-index: 0;
+    display: block;
   }
 
   .card-spotlight.animated-card-border::after {
     content: "";
+    display: none;
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -361,6 +360,7 @@
 
   .card-spotlight.animated-card-border:hover::after,
   .card-spotlight.animated-card-border:focus-within::after {
+    display: block;
     opacity: 1;
     animation: animated-border-spin 1.6s linear infinite;
   }

@@ -12,6 +12,10 @@ export const profile = {
 };
 
 export const projectLinks = {
+  ecosense: {
+    live: "https://eco-sense-client-lvjk.vercel.app/",
+    github: "https://github.com/kumar240520/EcoSense",
+  },
   edusure: {
     live: "https://edusure-five.vercel.app/",
     github: "https://github.com/kumar240520",
