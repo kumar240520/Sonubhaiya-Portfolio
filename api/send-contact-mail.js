@@ -35,7 +35,7 @@ const getEnvVars = () => {
         }
       });
     }
-  } catch (e) {
+  } catch {
     // Fallback to process.env
   }
 
@@ -44,13 +44,23 @@ const getEnvVars = () => {
   return { mailUser, mailPass, contactTo };
 };
 
-export const sendContactMail = async ({ name = "", email = "", message = "" }) => {
+export const sendContactMail = async ({
+  name = "",
+  phone = "",
+  email = "",
+  city = "",
+  interest = "",
+  message = ""
+}) => {
   const trimmedName = name.trim();
+  const trimmedPhone = phone.trim();
   const trimmedEmail = email.trim();
+  const trimmedCity = city.trim();
+  const trimmedInterest = interest.trim();
   const trimmedMessage = message.trim();
 
-  if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-    return { status: 400, message: "All fields are required." };
+  if (!trimmedName || !trimmedEmail || (!trimmedMessage && !trimmedInterest)) {
+    return { status: 400, message: "Please provide your name, email, and inquiry details." };
   }
 
   if (!emailPattern.test(trimmedEmail)) {
@@ -79,21 +89,24 @@ export const sendContactMail = async ({ name = "", email = "", message = "" }) =
     });
 
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${mailUser}>`,
+      from: `"LIC Consultation Inquiry" <${mailUser}>`,
       to: contactTo,
       replyTo: trimmedEmail,
-      subject: `Portfolio inquiry from ${trimmedName}`,
-      text: `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`,
+      subject: `LIC Insurance Consultation Request from ${trimmedName}${trimmedInterest ? ` [${trimmedInterest}]` : ""}`,
+      text: `Name: ${trimmedName}\nPhone: ${trimmedPhone}\nEmail: ${trimmedEmail}\nCity: ${trimmedCity}\nInterest: ${trimmedInterest}\n\nMessage:\n${trimmedMessage}`,
       html: `
-        <h2>New portfolio inquiry</h2>
+        <h2>New LIC Insurance Consultation Request</h2>
         <p><strong>Name:</strong> ${escapeHtml(trimmedName)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(trimmedPhone || "Not provided")}</p>
         <p><strong>Email:</strong> ${escapeHtml(trimmedEmail)}</p>
-        <p><strong>Message:</strong></p>
-        <p>${escapeHtml(trimmedMessage).replaceAll("\n", "<br />")}</p>
+        <p><strong>City / Location:</strong> ${escapeHtml(trimmedCity || "Not provided")}</p>
+        <p><strong>Planning Interest:</strong> ${escapeHtml(trimmedInterest || "General Consultation")}</p>
+        <p><strong>Message / Notes:</strong></p>
+        <p>${escapeHtml(trimmedMessage || "Interested in policy guidance.").replaceAll("\n", "<br />")}</p>
       `,
     });
 
-    return { status: 200, message: "Message sent successfully." };
+    return { status: 200, message: "Your consultation request has been sent! I will contact you shortly." };
   } catch (error) {
     console.error("Nodemailer Error:", error);
     if (error.code === "EAUTH" || error.responseCode === 535) {

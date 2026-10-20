@@ -1,84 +1,13 @@
-import { Trophy, ShieldCheck, Award, FileCheck, Star, Users, Sparkles, Code2, GraduationCap } from "lucide-react";
+import { ShieldCheck, Award, FileCheck, GraduationCap, HeartHandshake, Eye, ExternalLink, Calendar, MapPin } from "lucide-react";
 import SpotlightCard from "../components/SpotlightCard";
 import Reveal from "../components/Reveal";
 import { useState } from "react";
 import Modal from "../components/Modal";
-
-const dynamicItems = [
-  {
-    icon: <Trophy className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "Exhibition Winner",
-    title: "1st Position — Udaan '26 Exhibition",
-    description: "Secured First Position in Udaan '26 Minor Project Exhibition for engineering EDUSURE, a scalable academic collaboration platform.",
-    metric: "1st Place Winner",
-    details: "Udaan '26 was a minor project exhibition where we presented EDUSURE. Evaluated on innovation, technical execution, and real-world utility, our project won 1st place among top engineering entries.",
-    points: [
-      "Secured 1st Position in Udaan '26 Minor Project Exhibition.",
-      "Engineered resource approval workflows supporting 100+ active users.",
-      "Built a coin-based reward system reaching 200+ downloads.",
-      "Awarded for exceptional system architecture and user experience."
-    ]
-  },
-  {
-    icon: <Sparkles className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "Global AI Finale",
-    title: "Certificate of Excellence — IKIGAI 2026",
-    description: "Honored with Certificate of Excellence at IKIGAI 2026 (Intelligent Knowledge Integration for Global AI Innovation Finale).",
-    metric: "Global AI Finale",
-    details: "Recognized at IKIGAI 2026 for intelligent knowledge integration and innovative AI application design in the global finale event.",
-    points: [
-      "Certificate of Excellence at IKIGAI 2026 Global AI Innovation Finale.",
-      "Demonstrated intelligent knowledge integration systems.",
-      "Built AI-powered solution prototypes evaluated by global jury members.",
-      "Recognized for AI engineering and architectural design excellence."
-    ]
-  },
-  {
-    icon: <ShieldCheck className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "IIT Kharagpur Credential",
-    title: "Elite DBMS Certification — NPTEL 2026",
-    description: "Earned Elite Certification in Database Management Systems from NPTEL (IIT Kharagpur) with a verified score of 64%.",
-    metric: "Score: 64% Elite",
-    details: "12-week rigorous course by IIT Kharagpur covering relational algebra, SQL optimization, transaction processing, indexing, and concurrency control.",
-    points: [
-      "Earned Elite Certification credential from NPTEL (IIT Kharagpur).",
-      "Achieved verified final score of 64% in advanced DBMS.",
-      "Mastered SQL query optimization, indexing, and relational schemas.",
-      "Verified by Ministry of Education, India."
-    ]
-  },
-  {
-    icon: <Code2 className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "Problem Solving",
-    title: "150+ DSA Problems — LeetCode",
-    description: "Solved 150+ Data Structures & Algorithms problems across 10+ core algorithmic patterns on LeetCode.",
-    metric: "150+ Solved",
-    details: "Continuous practice in data structures and algorithmic patterns including Arrays, Two Pointers, Sliding Window, Dynamic Programming, Graphs, and Trees.",
-    points: [
-      "Solved 150+ algorithmic problems on LeetCode.",
-      "Covered 10+ core algorithmic problem-solving patterns.",
-      "Strong foundation in time and space complexity optimizations.",
-      "Applied algorithmic techniques to real-world software features."
-    ]
-  },
-  {
-    icon: <GraduationCap className="w-4 h-4 sm:w-8 sm:h-8 text-primary" />,
-    tag: "Industry Certifications",
-    title: "Full Stack (Internshala) & SQL (IBM)",
-    description: "Certified in Full Stack Web Development by Internshala (2025) and SQL & Relational Databases by IBM (2025).",
-    metric: "IBM & Internshala",
-    details: "Verified industrial certifications covering end-to-end full-stack web applications, database schema design, and enterprise SQL query optimization.",
-    points: [
-      "Full Stack Web Development Certification — Internshala (2025).",
-      "SQL and Relational Databases Certification — IBM (2025).",
-      "Hands-on expertise in MERN stack development and REST APIs.",
-      "Validated relational database modeling and management techniques."
-    ]
-  },
-];
+import { advisorProfile, certificatesData, onGroundAchievements } from "../data/insuranceData";
 
 export const Achievements = () => {
-  const [activeItem, setActiveItem] = useState(null);
+  const [activeCert, setActiveCert] = useState(null);
+  const [activePhoto, setActivePhoto] = useState(null);
 
   return (
     <section id="achievements" className="py-24 sm:py-32 relative overflow-hidden bg-secondary/30 dark:bg-black">
@@ -87,131 +16,224 @@ export const Achievements = () => {
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         
-        {/* Section Typography Header */}
-        <Reveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
+        {/* Section Header */}
+        <Reveal className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase">
-            Credentials & Focus Areas
+            Official Credentials & Accreditations
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6 text-secondary-foreground">
-            Achievements &{" "}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-4 text-secondary-foreground">
+            Certifications &{" "}
             <span className="font-serif italic font-normal text-foreground">
-              Certifications.
+              Achievements.
             </span>
           </h2>
-          <p className="text-muted-foreground">
-            A verified record of my industry credentials, strategic focus areas, and optimization skill sets.
+          <p className="text-muted-foreground leading-relaxed">
+            Verified professional credentials, specialized advanced certifications from top industry institutions, and on-ground field recognitions across Odisha.
           </p>
         </Reveal>
 
-        <Reveal direction="up" className="max-w-6xl mx-auto w-full">
-          <div className="grid grid-cols-2 gap-3 sm:gap-6">
-            {dynamicItems.map((item, idx) => (
-              <div key={item.title} className="h-full">
-                <SpotlightCard
-                  className="achievement-spotlight-card animated-card-border h-full min-h-0 p-3 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl dark:glow-border flex flex-col justify-between"
-                  spotlightColor="color-mix(in srgb, var(--color-primary) 22%, transparent)"
-                  onClick={() => setActiveItem(item)}
-                >
-                  
-                  <div>
-                    <div className="flex items-start justify-between gap-1.5 sm:gap-4 mb-3 sm:mb-6">
-                      <span className="px-2 sm:px-4 py-0.5 sm:py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[0.56rem] sm:text-xs font-semibold uppercase tracking-normal sm:tracking-wider leading-tight line-clamp-2">
-                        {item.tag}
-                      </span>
-                      <div className="p-1.5 sm:p-3 rounded-lg sm:rounded-2xl bg-primary/10 border border-primary/20 shrink-0">
-                        {item.icon}
+        {/* Regulatory & Institutional Credentials Cards */}
+        <div className="mb-20">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+            <h3 className="text-lg sm:text-xl font-bold text-foreground uppercase tracking-wide">
+              Official Certificates & Licensing
+            </h3>
+          </div>
+
+          <Reveal direction="up" className="w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {certificatesData.map((item, idx) => (
+                <div key={idx} className="h-full">
+                  <SpotlightCard
+                    className="achievement-spotlight-card animated-card-border h-full p-5 sm:p-6 rounded-2xl flex flex-col justify-between cursor-pointer group"
+                    spotlightColor="color-mix(in srgb, var(--color-primary) 22%, transparent)"
+                    onClick={() => setActiveCert(item)}
+                  >
+                    <div>
+                      {/* Certificate Visual Preview Frame */}
+                      <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-surface border border-border/50 group-hover:border-primary/40 transition-colors">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60" />
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-background/90 text-primary border border-primary/20 text-[0.65rem] font-bold">
+                          {item.tag}
+                        </span>
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                          <span className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-bold flex items-center gap-1.5 shadow-lg">
+                            <Eye className="w-3.5 h-3.5" /> View Certificate
+                          </span>
+                        </div>
                       </div>
+
+                      <h4 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors leading-snug">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-primary font-medium mb-2.5">
+                        {item.issuer}
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                        {item.description}
+                      </p>
                     </div>
 
-                    <h3 className="text-[0.82rem] sm:text-2xl md:text-3xl font-bold text-foreground mb-1.5 sm:mb-3 tracking-tight leading-snug line-clamp-2 sm:line-clamp-none">
-                      {item.title}
-                    </h3>
-                    <p className="text-muted-foreground text-[0.68rem] sm:text-base leading-relaxed font-light line-clamp-2 sm:line-clamp-none">
-                      {item.description}
-                    </p>
-                  </div>
+                    <div className="mt-4 pt-3 border-t border-border/50 flex justify-between items-center text-xs text-muted-foreground font-mono">
+                      <span>{item.date}</span>
+                      <span className="text-primary font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                        Verify &rarr;
+                      </span>
+                    </div>
+                  </SpotlightCard>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
 
-                  {/* Footnote Metric Element Card Bar */}
-                  <div className="mt-3 sm:mt-8 pt-2.5 sm:pt-4 border-t border-border/70 flex flex-col gap-1 sm:gap-2 sm:flex-row sm:justify-between sm:items-center text-[0.54rem] sm:text-xs font-mono text-muted-foreground leading-tight">
-                    <span className="hidden sm:inline tracking-widest uppercase">VERIFIED VERDICT</span>
-                    <span className="sm:hidden tracking-widest uppercase">VERIFIED</span>
-                    <span className="text-primary font-bold tracking-wide">{item.metric}</span>
-                  </div>
-
-                </SpotlightCard>
-              </div>
-            ))}
+        {/* On-Ground Field Service & Recognitions */}
+        <div>
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            <h3 className="text-lg sm:text-xl font-bold text-foreground uppercase tracking-wide">
+              Field Service & Branch Recognitions
+            </h3>
           </div>
-        </Reveal>
+
+          <Reveal direction="up" className="w-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {onGroundAchievements.map((item, idx) => (
+                <div key={idx} className="h-full">
+                  <div
+                    onClick={() => setActivePhoto(item)}
+                    className="glass rounded-2xl p-4 sm:p-5 border border-border/70 hover:border-primary/50 transition-all duration-300 h-full flex flex-col justify-between cursor-pointer group"
+                  >
+                    <div>
+                      <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-surface border border-border/50">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute top-2.5 left-2.5">
+                          <span className="px-2.5 py-0.5 rounded-full bg-background/90 text-primary border border-primary/20 text-[0.65rem] font-bold">
+                            {item.category}
+                          </span>
+                        </div>
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                          <span className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-bold flex items-center gap-1.5 shadow-lg">
+                            <Eye className="w-3.5 h-3.5" /> Full Photo
+                          </span>
+                        </div>
+                      </div>
+
+                      <h4 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-border/50 text-[0.7rem] text-primary font-semibold flex items-center justify-between">
+                      <span>On-Ground Impact</span>
+                      <span>Verified Record</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Agency Credentials Footer Card */}
+        <div className="mt-14 p-6 sm:p-8 rounded-2xl glass-strong border border-primary/25 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <div className="space-y-1">
+            <span className="text-xs uppercase tracking-widest text-primary font-bold">Authorized Advisory Details</span>
+            <h4 className="text-lg sm:text-xl font-bold text-foreground">
+              {advisorProfile.name} • {advisorProfile.title}
+            </h4>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Agency Code: <strong className="text-foreground">{advisorProfile.agencyCode}</strong> | Branch: <strong className="text-foreground">{advisorProfile.branch}</strong>
+            </p>
+          </div>
+          <a
+            href={advisorProfile.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-xs hover:opacity-90 transition-all shrink-0"
+          >
+            Connect with Advisor
+          </a>
+        </div>
 
       </div>
 
+      {/* Modal: Full Certificate View */}
       <Modal
-        isOpen={!!activeItem}
-        onClose={() => setActiveItem(null)}
-        title={activeItem?.title}
+        isOpen={!!activeCert}
+        onClose={() => setActiveCert(null)}
+        title={activeCert?.title}
       >
-        <div className="space-y-8">
-          <div className="flex items-center gap-6 p-6 rounded-2xl bg-primary/5 border border-primary/10">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-              {activeItem?.icon}
-            </div>
-            <div className="space-y-1">
-              <span className="text-sm text-primary font-bold uppercase tracking-wider">{activeItem?.tag}</span>
-              <h3 className="text-2xl font-bold text-foreground">{activeItem?.title}</h3>
-              <p className="text-muted-foreground flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-green-500" /> {activeItem?.metric}
-              </p>
-            </div>
+        <div className="space-y-6">
+          <div className="relative rounded-2xl overflow-hidden border border-border bg-black/60 max-h-[70vh] flex items-center justify-center">
+            <img 
+              src={activeCert?.image} 
+              alt={activeCert?.title} 
+              className="max-h-[65vh] w-auto object-contain mx-auto rounded-lg shadow-2xl"
+            />
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="md:col-span-2 space-y-6">
-              <div className="space-y-4">
-                <h4 className="text-xl font-bold flex items-center gap-2">
-                  <Star className="w-5 h-5 text-primary" />
-                  Impact & Recognition
-                </h4>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  {activeItem?.details}
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-xl font-bold flex items-center gap-2">
-                  <Users className="w-5 h-5 text-primary" />
-                  Key Takeaways
-                </h4>
-                <div className="grid gap-3">
-                  {activeItem?.points.map((point, i) => (
-                    <div key={i} className="flex gap-3 p-4 rounded-xl glass-strong border border-border/50">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                      <p className="text-muted-foreground">{point}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-primary uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+                {activeCert?.tag}
+              </span>
+              <span className="text-xs text-muted-foreground font-mono">
+                {activeCert?.date}
+              </span>
             </div>
+            <h3 className="text-xl font-bold text-foreground">{activeCert?.title}</h3>
+            <p className="text-sm text-primary font-semibold">{activeCert?.issuer}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed pt-2 border-t border-border/50">
+              {activeCert?.description}
+            </p>
+          </div>
+        </div>
+      </Modal>
 
-            <div className="space-y-6">
-              <div className="p-6 rounded-2xl bg-secondary/20 border border-secondary/20 space-y-6">
-                <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Credential Status</p>
-                  <div className="flex items-center gap-2 text-green-500 font-bold">
-                    <ShieldCheck className="w-5 h-5" />
-                    Verified & Active
-                  </div>
-                </div>
+      {/* Modal: Full Achievement Photo View */}
+      <Modal
+        isOpen={!!activePhoto}
+        onClose={() => setActivePhoto(null)}
+        title={activePhoto?.title}
+      >
+        <div className="space-y-6">
+          <div className="relative rounded-2xl overflow-hidden border border-border bg-black/60 max-h-[70vh] flex items-center justify-center">
+            <img 
+              src={activePhoto?.image} 
+              alt={activePhoto?.title} 
+              className="max-h-[65vh] w-auto object-contain mx-auto rounded-lg shadow-2xl"
+            />
+          </div>
 
-                <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Issuer Authority</p>
-                  <p className="font-semibold text-foreground">National Level (CSI/NPTEL/SIH)</p>
-                </div>
-              </div>
-            </div>
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-emerald-500 uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              {activePhoto?.category}
+            </span>
+            <h3 className="text-xl font-bold text-foreground">{activePhoto?.title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {activePhoto?.description}
+            </p>
           </div>
         </div>
       </Modal>
     </section>
   );
 };
+
+export default Achievements;

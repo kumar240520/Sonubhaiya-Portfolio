@@ -65,6 +65,14 @@ export default defineConfig(({ mode }) => {
   process.env.CONTACT_TO ||= env.CONTACT_TO;
 
   return {
+    server: {
+      host: true,
+      port: 5173,
+    },
+    preview: {
+      host: true,
+      port: 5173,
+    },
     plugins: [contactApiDevPlugin(), react(), tailwindcss()],
     resolve: {
       alias: {

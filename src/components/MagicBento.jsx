@@ -237,12 +237,11 @@ export const BentoCard = ({
 // ============================================================
 const GlobalSpotlight = ({ gridRef, disableAnimations = false, spotlightRadius, glowColor }) => {
   useEffect(() => {
-    if (disableAnimations || !gridRef?.current) return;
-    const grid = gridRef.current;
-
+    const grid = gridRef?.current;
+    if (disableAnimations || !grid) return;
     const spotlight = document.createElement('div');
     spotlight.className = 'global-spotlight';
-    spotlight.style.cssText = `position: fixed; width: 800px; height: 800px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(${glowColor}, 0.15) 0%, rgba(${glowColor}, 0.08) 15%, rgba(${glowColor}, 0.04) 25%, rgba(${glowColor}, 0.02) 40%, rgba(${glowColor}, 0.01) 65%, transparent 70%); z-index: 200; opacity: 0; transform: translate(-50%, -50%); mix-blend-mode: screen; transition: opacity 180ms ease;`;
+    spotlight.style.cssText = `position: fixed; width: 600px; height: 600px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(${glowColor}, 0.12) 0%, rgba(${glowColor}, 0.06) 20%, rgba(${glowColor}, 0.02) 40%, transparent 70%); z-index: 200; opacity: 0; transform: translate3d(-50%, -50%, 0); will-change: transform, opacity; transition: opacity 180ms ease;`;
     document.body.appendChild(spotlight);
 
     let frameId = null;

@@ -2,61 +2,43 @@ import { Button } from "@/components/Button";
 import {
   ArrowRight,
   ChevronDown,
-  Github,
-  Linkedin,
-  Download,
-  Terminal,
-  Cpu,
-  Globe,
-  Database,
-  Grid
+  Phone,
+  MessageCircle,
+  Mail,
+  ShieldCheck,
+  ShieldAlert,
+  GraduationCap,
+  Coins,
+  Umbrella,
+  HeartHandshake,
+  Landmark,
+  Clock,
+  RefreshCw,
+  FileText,
+  Receipt,
+  Grid,
+  Sparkles,
+  Calculator,
+  MapPin
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
-import LogoLoop from "../components/LogoLoop"; // Adjust path to wherever your LogoLoop component is saved
-import { profile } from "../data/profile";
+import LogoLoop from "../components/LogoLoop";
+import { advisorProfile } from "../data/insuranceData";
 import { useState } from "react";
 import Modal from "../components/Modal";
 
-// React Icons imports for the technical mapping array
-import { 
-  SiJavascript, 
-  SiTypescript, 
-  SiPython, 
-  SiReact, 
-  SiHtml5, 
-  SiTailwindcss, 
-  SiBootstrap, 
-  SiNodedotjs, 
-  SiExpress, 
-  SiMongodb, 
-  SiPostgresql, 
-  SiSupabase, 
-  SiGit, 
-  SiGithub, 
-  SiPostman, 
-  SiVercel, 
-  SiNetlify 
-} from 'react-icons/si';
-
-// Grouping technical skills as proper objects for the custom LogoLoop structure
-const techLogos = [
-  { node: <SiJavascript />, title: "JavaScript", category: "Language" },
-  { node: <SiTypescript />, title: "TypeScript", category: "Language" },
-  { node: <SiPython />, title: "Python", category: "Language" },
-  { node: <SiReact />, title: "React.js", category: "Frontend" },
-  { node: <SiHtml5 />, title: "HTML5", category: "Frontend" },
-  { node: <SiTailwindcss />, title: "Tailwind CSS", category: "Frontend" },
-  { node: <SiBootstrap />, title: "Bootstrap", category: "Frontend" },
-  { node: <SiNodedotjs />, title: "Node.js", category: "Backend" },
-  { node: <SiExpress />, title: "Express.js", category: "Backend" },
-  { node: <SiMongodb />, title: "MongoDB", category: "Database" },
-  { node: <SiPostgresql />, title: "SQL", category: "Database" },
-  { node: <SiSupabase />, title: "Supabase", category: "Backend/DB" },
-  { node: <SiGit />, title: "Git", category: "Tools" },
-  { node: <SiGithub />, title: "GitHub", category: "Tools" },
-  { node: <SiPostman />, title: "Postman", category: "Tools" },
-  { node: <SiVercel />, title: "Vercel", category: "Tools" },
-  { node: <SiNetlify />, title: "Netlify", category: "Tools" },
+// Insurance & Protection Pillars for LogoLoop Marquee
+const protectionPillars = [
+  { node: <ShieldAlert className="w-7 h-7" />, title: "Term Assurance", category: "Pure Life Cover" },
+  { node: <GraduationCap className="w-7 h-7" />, title: "Child Education", category: "Milestone Funds" },
+  { node: <Clock className="w-7 h-7" />, title: "Guaranteed Pension", category: "Retirement" },
+  { node: <Landmark className="w-7 h-7" />, title: "Sovereign Guarantee", category: "Sec 37 Govt Backed" },
+  { node: <Coins className="w-7 h-7" />, title: "Guaranteed Savings", category: "Wealth Creation" },
+  { node: <HeartHandshake className="w-7 h-7" />, title: "Claim Settlement", category: "100% Support" },
+  { node: <Receipt className="w-7 h-7" />, title: "Tax Exemption", category: "Sec 80C & 10(10D)" },
+  { node: <RefreshCw className="w-7 h-7" />, title: "Policy Revival", category: "Lapsed Plans" },
+  { node: <Umbrella className="w-7 h-7" />, title: "Family Income Benefit", category: "Life Protection" },
+  { node: <FileText className="w-7 h-7" />, title: "Doorstep KYC", category: "Hassle-Free Service" },
 ];
 
 const floatingParticles = Array.from({ length: 12 }, (_, i) => {
@@ -70,15 +52,16 @@ const floatingParticles = Array.from({ length: 12 }, (_, i) => {
 });
 
 export const Hero = () => {
-  const [showAllTech, setShowAllTech] = useState(false);
+  const [showAllSolutions, setShowAllSolutions] = useState(false);
+  const [showSovereignModal, setShowSovereignModal] = useState(false);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-x-hidden overflow-y-visible">
+    <section id="hero" className="relative min-h-screen flex items-center overflow-x-hidden overflow-y-visible">
       {/* Background Graphic Grid */}
       <div className="absolute inset-0">
         <img
           src="/hero-bg.jpg"
-          alt="Hero layout graphics"
+          alt="Hero background graphics"
           className="w-full h-full object-cover opacity-20 dark:opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-background/86 to-background" />
@@ -103,98 +86,215 @@ export const Hero = () => {
 
       {/* Content Layout Layer */}
       <div className="container mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+
           {/* Left Column - Text Details */}
           <div className="space-y-8">
-            <div className="animate-fade-in">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
+            <div className="animate-fade-in flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs sm:text-sm text-primary font-medium">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Software Developer | MERN Specialist
+                LIC SENIOR CONSULTANT | AGENCY: {advisorProfile.agencyCode}
               </span>
+
+              <button
+                type="button"
+                onClick={() => setShowSovereignModal(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 border border-amber-500/30 text-amber-500 hover:bg-amber-500/25 transition-all cursor-pointer shadow-sm hover:scale-105"
+                title="Click to view Government of India Sovereign Guarantee details"
+              >
+                <Landmark className="w-3.5 h-3.5" />
+                <span>Sec 37 Sovereign Guarantee ℹ️</span>
+              </button>
             </div>
 
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Building <span className="text-primary glow-text">impactful</span>
+                Protect what <span className="text-primary glow-text">matters.</span>
                 <br />
-                solutions with
+                Plan what comes
                 <br />
-                <span className="font-serif italic font-normal text-secondary-foreground">
-                  modern AI technology.
+                <span className="font-serif italic font-normal bg-gradient-to-r from-blue-500 via-emerald-400 to-indigo-500 bg-clip-text text-transparent">
+                  next with confidence.
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I'm Hitesh Kumar Parida. A software engineer specializing in JavaScript, Python, and React, building scalable full-stack applications with architectural precision.
+              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 leading-relaxed">
+                Hi, I'm <strong className="text-foreground">{advisorProfile.name}</strong>, {advisorProfile.title}. Helping families and individuals across {advisorProfile.location} and India build unbreakable life protection, secure children's higher education, and plan dignified retirements with sovereign security.
               </p>
             </div>
 
             {/* Actions CTA Selection */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <Button as="a" href="#contact" size="lg" className="w-full sm:w-auto">
-                Contact Me <ArrowRight className="w-5 h-5" />
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 animate-fade-in animation-delay-300">
+              <Button as="a" href="#policy-finder" size="lg" className="w-full sm:w-auto font-bold shadow-xl shadow-primary/25 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary/90 hover:to-indigo-500 text-white flex items-center justify-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
+                <span>Find My Ideal Plan</span>
+                <ArrowRight className="w-4 h-4 ml-0.5" />
               </Button>
-              <AnimatedBorderButton as="a" href={profile.resume} download="Hitesh-Kumar-Parida-Resume.pdf" className="w-full sm:w-auto">
-                <Download className="w-5 h-5" />
-                Download CV
+              <AnimatedBorderButton as="a" href="#calculator" className="w-full sm:w-auto font-semibold">
+                <Calculator className="w-4 h-4 mr-1.5 text-primary" />
+                Live Calculator
               </AnimatedBorderButton>
+              <a
+                href={advisorProfile.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl glass border border-emerald-500/30 hover:border-emerald-500 text-xs sm:text-sm font-bold text-emerald-500 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Quick WhatsApp Quote</span>
+              </a>
             </div>
 
-            {/* Handled Social Channels mapping */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground">Follow me: </span>
-              {[
-                { icon: Github, href: profile.github, label: "GitHub" },
-                { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
-              ].map((social, idx) => (
+            {/* Interactive Quick Goal Selector Pills */}
+            <div className="space-y-2 animate-fade-in animation-delay-350 pt-1">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                  Interactive Quick Nav:
+                </span>
+                <span className="text-[0.7rem] text-primary font-medium">Click to explore instant match</span>
+              </div>
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar py-0.5">
                 <a
-                  key={idx}
-                  href={social.href}
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                  href="#policy-finder"
+                  title="Pure Term Cover - Jeevan Amar (Plan 955)"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 border border-blue-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm"
                 >
-                  <social.icon className="w-5 h-5" />
+                  <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                  <span>Term (955)</span>
                 </a>
-              ))}
+                <a
+                  href="#policy-finder"
+                  title="Child Education & Marriage - Jeevan Tarun (Plan 834)"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm"
+                >
+                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                  <span>Child (Tarun)</span>
+                </a>
+                <a
+                  href="#policy-finder"
+                  title="Lifetime Guaranteed Income - Jeevan Utsav (Plan 871)"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm"
+                >
+                  <Coins className="w-3.5 h-3.5 shrink-0" />
+                  <span>Lifetime (871)</span>
+                </a>
+                <a
+                  href="#policy-finder"
+                  title="Guaranteed Annuity Pension - Jeevan Shanti (Plan 858)"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-purple-500/10 hover:bg-purple-500/20 text-purple-500 border border-purple-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm"
+                >
+                  <Clock className="w-3.5 h-3.5 shrink-0" />
+                  <span>Pension (Shanti)</span>
+                </a>
+                <a
+                  href="#policy-finder"
+                  title="Joint Life / Couple Security Cover"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm"
+                >
+                  <HeartHandshake className="w-3.5 h-3.5 shrink-0" />
+                  <span>Couple Plan</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Direct Contact Channels */}
+            <div className="flex items-center flex-wrap gap-3 animate-fade-in animation-delay-400 pt-2 border-t border-border/50">
+              <span className="text-xs text-muted-foreground mr-1 font-medium">Direct contact:</span>
+              <a
+                href={advisorProfile.phoneHref}
+                aria-label={`Call ${advisorProfile.name}`}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all duration-300"
+              >
+                <Phone className="w-3.5 h-3.5 text-primary" />
+                <span>Call Now</span>
+              </a>
+              <a
+                href={advisorProfile.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${advisorProfile.name}`}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-emerald-500/10 hover:text-emerald-500 transition-all duration-300"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-500" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={advisorProfile.emailHref}
+                aria-label={`Email ${advisorProfile.name}`}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all duration-300"
+              >
+                <Mail className="w-3.5 h-3.5 text-primary" />
+                <span>Email</span>
+              </a>
+              <a
+                href={advisorProfile.locationHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Office Location on Google Maps"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-amber-500/10 hover:text-amber-500 text-foreground transition-all duration-300"
+              >
+                <MapPin className="w-3.5 h-3.5 text-amber-500" />
+                <span>Office Map</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column - Profile Presentation Frame */}
-          <div className="relative overflow-visible">
-            <div className="relative w-full max-w-[18rem] sm:max-w-sm md:max-w-md mx-auto">
+          {/* Right Column - Official Advisor Profile Showcase */}
+          <div className="relative overflow-visible mt-3 sm:mt-5 lg:mt-7 xl:mt-8">
+            <div className="relative w-full max-w-[19rem] sm:max-w-sm md:max-w-[26rem] mx-auto">
               <div
                 className="absolute inset-0 
               rounded-3xl bg-gradient-to-br 
-              from-primary/30 via-transparent 
-              to-primary/10 blur-2xl animate-pulse"
+              from-primary/35 via-primary/10 
+              to-emerald-500/20 blur-2xl animate-pulse"
               />
-              <div className="relative glass rounded-3xl p-2 glow-border animate-fade-in animation-delay-100">
-                <img
-                  src="/profile-photo.jpg"
-                  alt="Hitesh Kumar Parida"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="w-full aspect-[4/5] object-cover object-center rounded-2xl"
-                />
+              <div className="relative glass-strong rounded-3xl p-3 sm:p-3.5 glow-border animate-fade-in animation-delay-100 shadow-2xl border border-primary/30">
+                {/* Official Advisor Photograph Container */}
+                <div className="w-full aspect-[4/5] rounded-2xl bg-gradient-to-b from-primary/10 via-surface to-background border border-primary/20 relative overflow-hidden group shadow-inner">
+                  <img
+                    src="/images/plans/advisor-narendra-parida.jpg"
+                    alt={advisorProfile.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
 
-                {/* Floating Availability Tag */}
-                <div className="absolute -bottom-4 right-2 sm:-right-4 glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">
-                      Available for work
-                    </span>
+                  {/* Gradient bottom overlay for crisp text readability */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-16 pb-4 px-4 sm:px-5 text-white">
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-[0.68rem] uppercase font-bold tracking-wider text-emerald-300">
+                        LIC Verified Senior Advisor
+                      </span>
+                    </div>
+                    <h3 className="font-extrabold text-lg sm:text-xl text-white tracking-tight leading-snug">
+                      {advisorProfile.name}
+                    </h3>
+                    <p className="text-xs text-white/90 font-medium">
+                      {advisorProfile.branch}
+                    </p>
+                    <p className="text-[0.68rem] text-white/70 font-mono mt-0.5">
+                      Agency Code: {advisorProfile.agencyCode}
+                    </p>
                   </div>
                 </div>
 
-                {/* Performance Stats Badge -> Updated to reflect your CGPA */}
-                <div className="absolute -top-4 left-2 sm:-left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                  <div className="text-2xl font-bold text-primary">AI</div>
-                  <div className="text-xs text-muted-foreground">
-                    Specialist
+                {/* Floating Availability Tag */}
+                <div className="absolute -bottom-4 right-2 sm:-right-4 glass-strong rounded-2xl px-4 py-2.5 shadow-xl border border-emerald-500/30 animate-float">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping" />
+                    <div>
+                      <div className="text-xs font-bold text-foreground">Available Now</div>
+                      <div className="text-[0.65rem] text-muted-foreground">Free 1-on-1 Consultation</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating Advisor Status Badge */}
+                <div className="absolute -top-4 left-2 sm:-left-4 glass-strong rounded-2xl px-4 py-2.5 shadow-xl border border-primary/30 animate-float animation-delay-500">
+                  <div className="flex items-center gap-2">
+                    <div className="text-lg sm:text-xl font-black text-primary font-mono tracking-wider">LIC</div>
+                    <div className="text-[0.7rem] text-muted-foreground font-semibold border-l border-border/80 pl-2">
+                      Branch {advisorProfile.branchCode}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -203,44 +303,45 @@ export const Hero = () => {
 
         </div>
 
-        {/* Integration of the custom React Bits LogoLoop component wrapper */}
-        <div className="mt-36 animate-fade-in animation-delay-600">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-              Technologies I work with
+        {/* Insurance Solutions & Pillars Marquee */}
+        <div className="mt-32 sm:mt-36 animate-fade-in animation-delay-600">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <p className="text-xs sm:text-sm text-muted-foreground uppercase tracking-widest font-semibold text-center">
+              Comprehensive Financial & Life Protection Pillars
             </p>
-            <button 
-              onClick={() => setShowAllTech(true)}
+            <button
+              onClick={() => setShowAllSolutions(true)}
               className="px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center gap-2"
             >
-              <Grid className="w-3.5 h-3.5" /> All Tech
+              <Grid className="w-3.5 h-3.5" /> All Solutions
             </button>
           </div>
-          
+
           <div className="relative max-w-5xl mx-auto py-4">
             <LogoLoop
-              logos={techLogos}
-              speed={50}                 
+              logos={protectionPillars}
+              speed={45}
               direction="left"
-              logoHeight={44}             // Set icon base height
-              gap={64}                    
-              pauseOnHover={true}         
-              scaleOnHover={true}         
-              fadeOut={true}              
-              fadeOutColor="transparent"  
-              ariaLabel="Technical Stack Marquee Loop"
-              
-              // 2. Add the custom renderItem prop to structure the icon + text vertically
+              logoHeight={44}
+              gap={64}
+              pauseOnHover={true}
+              scaleOnHover={true}
+              fadeOut={true}
+              fadeOutColor="transparent"
+              ariaLabel="Insurance Pillars Marquee Loop"
               renderItem={(item) => (
-                <div className="flex flex-col items-center justify-center gap-3 text-center group">
-                  {/* Icon wrapper */}
+                <div className="flex flex-col items-center justify-center gap-2.5 text-center group cursor-pointer">
                   <div className="text-slate-700 dark:text-muted-foreground/70 group-hover:text-primary transition-colors duration-300">
                     {item.node}
                   </div>
-                  {/* Label typography beneath the icon */}
-                  <span className="text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground/50 group-hover:text-foreground transition-colors duration-300">
-                    {item.title}
-                  </span>
+                  <div className="flex flex-col items-center">
+                    <span className="text-xs font-semibold tracking-wide text-foreground group-hover:text-primary transition-colors duration-300">
+                      {item.title}
+                    </span>
+                    <span className="text-[0.65rem] text-muted-foreground uppercase tracking-tight">
+                      {item.category}
+                    </span>
+                  </div>
                 </div>
               )}
             />
@@ -249,56 +350,111 @@ export const Hero = () => {
 
       </div>
 
+      {/* Directory of Solutions Modal */}
       <Modal
-        isOpen={showAllTech}
-        onClose={() => setShowAllTech(false)}
-        title="Technical Arsenal"
+        isOpen={showAllSolutions}
+        onClose={() => setShowAllSolutions(false)}
+        title="Insurance & Financial Protection Directory"
       >
-        <div className="space-y-10">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-            {techLogos.map((tech, i) => (
-              <div key={i} className="flex flex-col items-center gap-3 p-6 rounded-2xl glass-strong border border-border/50 hover:border-primary/50 transition-all group">
-                <div className="text-4xl text-muted-foreground group-hover:text-primary transition-colors transform group-hover:scale-110 duration-300">
-                  {tech.node}
+        <div className="space-y-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {protectionPillars.map((item, i) => (
+              <div key={i} className="flex flex-col items-center gap-2 p-5 rounded-2xl glass-strong border border-border/50 hover:border-primary/50 transition-all text-center">
+                <div className="text-primary mb-1">
+                  {item.node}
                 </div>
-                <div className="text-center">
-                  <p className="font-bold text-foreground text-sm">{tech.title}</p>
-                  <span className="text-[0.65rem] text-muted-foreground uppercase tracking-tighter">{tech.category}</span>
-                </div>
+                <p className="font-bold text-foreground text-sm">{item.title}</p>
+                <span className="text-[0.65rem] text-muted-foreground uppercase tracking-tight">{item.category}</span>
               </div>
             ))}
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
-              <Terminal className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Languages & Core</h4>
-              <p className="text-sm text-muted-foreground">JavaScript, Python, DSA, OOP, DBMS, Operating Systems, Computer Networks</p>
+              <ShieldAlert className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Life & Income Protection</h4>
+              <p className="text-sm text-muted-foreground">High-cover Pure Term plans, accidental riders, critical illness covers, and full income replacement strategies.</p>
             </div>
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
-              <Cpu className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Frontend & Backend</h4>
-              <p className="text-sm text-muted-foreground">React.js, Node.js, Express.js, Tailwind CSS, Bootstrap, HTML5, JWT, API Design</p>
+              <GraduationCap className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Education & Wealth Corpus</h4>
+              <p className="text-sm text-muted-foreground">Guaranteed milestone plans timed for higher studies, wedding corpus, and sovereign-backed endowment plans.</p>
             </div>
             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
-              <Database className="w-8 h-8 text-primary" />
-              <h4 className="font-bold">Databases, AI & Tools</h4>
-              <p className="text-sm text-muted-foreground">MongoDB, SQL, PostgreSQL, Supabase, Google Gemini API, REST APIs, Axios, Git, GitHub, Postman, Vercel, Netlify</p>
+              <HeartHandshake className="w-8 h-8 text-primary" />
+              <h4 className="font-bold">Servicing & Claim Settlement</h4>
+              <p className="text-sm text-muted-foreground">Lapsed policy revival, nomination and address change, loan on policy, and 100% doorstep death/maturity claim assistance.</p>
             </div>
           </div>
         </div>
       </Modal>
 
-      {/* Down Navigation Arrow indicator */}
+      {/* Sovereign Guarantee Explainer Modal */}
+      <Modal
+        isOpen={showSovereignModal}
+        onClose={() => setShowSovereignModal(false)}
+        title="Section 37 of LIC Act, 1956 — Sovereign Guarantee"
+        size="md"
+      >
+        <div className="space-y-4">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+            <Landmark className="w-8 h-8 text-amber-500 shrink-0 mt-1" />
+            <div>
+              <h4 className="font-bold text-foreground text-sm">
+                100% Capital & Bonus Protection by Central Government
+              </h4>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                Unlike private insurance entities subject to corporate bankruptcy laws, the Life Insurance Corporation of India operates under a statutory sovereign guarantee enacted by the Parliament of India.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-surface border border-border/80 text-xs space-y-2 text-foreground/90 font-mono">
+            <div className="text-primary font-bold text-[0.7rem] uppercase tracking-wider">
+              Official Statutory Text:
+            </div>
+            <p className="italic text-muted-foreground leading-relaxed">
+              "The sums assured by all policies issued by the Corporation including any bonuses declared in respect thereof and, subject to the provisions contained in section 14 the amounts of all bonuses declared by the Corporation in respect of policies issued by the Corporation shall be guaranteed as to payment in cash by the Central Government."
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
+            <div className="p-3 rounded-xl bg-card border border-border/70 space-y-1">
+              <span className="font-bold text-emerald-500 block">✓ Zero Credit Risk</span>
+              <span className="text-muted-foreground text-[0.7rem]">Your deposited capital and promised payouts can never be forfeited.</span>
+            </div>
+            <div className="p-3 rounded-xl bg-card border border-border/70 space-y-1">
+              <span className="font-bold text-blue-500 block">✓ 68+ Years Track Record</span>
+              <span className="text-muted-foreground text-[0.7rem]">Unbroken legacy of settling claims with dignity since 1956.</span>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <a
+              href={advisorProfile.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Discuss Sovereign Protected Plans with Narendra</span>
+            </a>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Down Navigation Arrow */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in animation-delay-800">
         <a
           href="#about"
           className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
         >
-          <span className="text-xs uppercase tracking-wider">Scroll</span>
+          <span className="text-xs uppercase tracking-wider">Explore</span>
           <ChevronDown className="w-6 h-6 animate-bounce" />
         </a>
       </div>
     </section>
   );
 };
+
+export default Hero;
