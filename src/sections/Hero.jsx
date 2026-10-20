@@ -83,12 +83,12 @@ export const Hero = () => {
       </div>
 
       {/* Content Layout Layer */}
-      <div className="container mx-auto px-4 sm:px-6 pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
+      <div className="container mx-auto px-4 sm:px-6 pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-20 relative z-10 w-full min-w-0 max-w-full">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start w-full min-w-0 max-w-full">
 
           {/* Left Column - Text Details */}
-          <div className="space-y-6 sm:space-y-8">
-            <div className="animate-fade-in flex flex-wrap items-center gap-2">
+          <div className="space-y-6 sm:space-y-8 w-full min-w-0 max-w-full">
+            <div className="animate-fade-in flex flex-wrap items-center gap-2 max-w-full">
               <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full glass text-[0.68rem] sm:text-xs text-primary font-semibold tracking-wide">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse shrink-0" />
                 <span>LIC SENIOR CONSULTANT <span className="hidden xs:inline">| AGENCY: {advisorProfile.agencyCode}</span></span>
@@ -106,37 +106,35 @@ export const Hero = () => {
             </div>
 
             {/* Headline */}
-            <div className="space-y-3 sm:space-y-4">
-              <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.16] sm:leading-tight tracking-tight animate-fade-in animation-delay-100">
+            <div className="space-y-3 sm:space-y-4 max-w-full">
+              <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.18] sm:leading-tight tracking-tight animate-fade-in animation-delay-100 break-words">
                 Protect what <span className="text-primary glow-text">matters.</span>{" "}
-                <br className="hidden sm:inline" />
-                Plan what comes{" "}
-                <br className="hidden sm:inline" />
-                <span className="font-serif italic font-normal bg-gradient-to-r from-blue-500 via-emerald-400 to-indigo-500 bg-clip-text text-transparent">
+                <span className="block sm:inline">Plan what comes </span>
+                <span className="font-serif italic font-normal bg-gradient-to-r from-blue-500 via-emerald-400 to-indigo-500 bg-clip-text text-transparent block sm:inline">
                   next with confidence.
                 </span>
               </h1>
-              <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 leading-relaxed break-words">
                 Hi, I'm <strong className="text-foreground">{advisorProfile.name}</strong>, {advisorProfile.title}. Helping families and individuals across {advisorProfile.location} and India build unbreakable life protection, secure children's higher education, and plan dignified retirements with sovereign security.
               </p>
             </div>
 
             {/* Actions CTA Selection - Perfectly Unified and Responsive on Mobile */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3.5 animate-fade-in animation-delay-300">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3.5 animate-fade-in animation-delay-300 w-full min-w-0 max-w-full">
               <a
                 href="#policy-finder"
-                className="w-full sm:w-auto px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm shadow-xl shadow-primary/25 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary/90 hover:to-indigo-500 text-white flex items-center justify-center gap-2 active:scale-95 transition-all"
+                className="w-full sm:w-auto px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm shadow-xl shadow-primary/25 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary/90 hover:to-indigo-500 text-white flex items-center justify-center gap-2 active:scale-95 transition-all"
               >
-                <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
+                <Sparkles className="w-4 h-4 text-amber-300 animate-spin shrink-0" style={{ animationDuration: '6s' }} />
                 <span>Find My Ideal Plan</span>
-                <ArrowRight className="w-4 h-4 ml-0.5" />
+                <ArrowRight className="w-4 h-4 ml-0.5 shrink-0" />
               </a>
 
               <a
                 href="#calculator"
-                className="w-full sm:w-auto px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl font-semibold text-xs sm:text-sm glass border border-primary/30 hover:border-primary text-foreground hover:text-primary flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm"
+                className="w-full sm:w-auto px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl font-semibold text-xs sm:text-sm glass border border-primary/30 hover:border-primary text-foreground hover:text-primary flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm"
               >
-                <Calculator className="w-4 h-4 text-primary" />
+                <Calculator className="w-4 h-4 text-primary shrink-0" />
                 <span>Live Calculator</span>
               </a>
 
@@ -144,22 +142,22 @@ export const Hero = () => {
                 href={advisorProfile.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl glass border border-emerald-500/30 hover:border-emerald-500 text-xs sm:text-sm font-bold text-emerald-500 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-sm"
+                className="w-full sm:w-auto px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl glass border border-emerald-500/30 hover:border-emerald-500 text-xs sm:text-sm font-bold text-emerald-500 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-sm"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>Quick WhatsApp Quote</span>
               </a>
             </div>
 
             {/* Interactive Quick Goal Selector Pills */}
-            <div className="space-y-1.5 animate-fade-in animation-delay-350 pt-1">
+            <div className="space-y-1.5 animate-fade-in animation-delay-350 pt-1 w-full min-w-0 max-w-full overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="text-[0.68rem] sm:text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Interactive Quick Nav:
                 </span>
-                <span className="text-[0.65rem] sm:text-[0.7rem] text-primary font-medium">Swipe to explore &rarr;</span>
+                <span className="text-[0.65rem] sm:text-[0.7rem] text-primary font-medium shrink-0">Swipe &rarr;</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
+              <div className="w-full min-w-0 max-w-full flex items-center gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar py-1">
                 <a
                   href="#policy-finder"
                   title="Pure Term Cover - Jeevan Amar (Plan 955)"
@@ -204,59 +202,59 @@ export const Hero = () => {
             </div>
 
             {/* Direct Contact Channels - 2x2 Grid on Mobile, Flex on Tablet/Desktop */}
-            <div className="space-y-1.5 animate-fade-in animation-delay-400 pt-2 border-t border-border/50">
+            <div className="space-y-1.5 animate-fade-in animation-delay-400 pt-2 border-t border-border/50 w-full min-w-0 max-w-full">
               <span className="text-[0.68rem] sm:text-xs text-muted-foreground font-semibold uppercase tracking-wider block">
                 Direct Contact Channels:
               </span>
-              <div className="grid grid-cols-2 xs:grid-cols-4 sm:flex sm:flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 xs:grid-cols-4 sm:flex sm:flex-wrap items-center gap-2 w-full min-w-0 max-w-full">
                 <a
                   href={advisorProfile.phoneHref}
                   aria-label={`Call ${advisorProfile.name}`}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
+                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Call Now</span>
+                  <span className="truncate">Call Now</span>
                 </a>
                 <a
                   href={advisorProfile.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`WhatsApp ${advisorProfile.name}`}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl glass text-xs font-semibold hover:bg-emerald-500/10 hover:text-emerald-500 transition-all active:scale-95"
+                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-emerald-500/10 hover:text-emerald-500 transition-all active:scale-95"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  <span>WhatsApp</span>
+                  <span className="truncate">WhatsApp</span>
                 </a>
                 <a
                   href={advisorProfile.emailHref}
                   aria-label={`Email ${advisorProfile.name}`}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
+                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
                 >
                   <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Email</span>
+                  <span className="truncate">Email</span>
                 </a>
                 <a
                   href={advisorProfile.locationHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View Office Location on Google Maps"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl glass text-xs font-semibold hover:bg-amber-500/10 hover:text-amber-500 text-foreground transition-all active:scale-95"
+                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-amber-500/10 hover:text-amber-500 text-foreground transition-all active:scale-95"
                 >
                   <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span>Office Map</span>
+                  <span className="truncate">Office Map</span>
                 </a>
               </div>
             </div>
           </div>
 
           {/* Right Column - Official Advisor Profile Showcase */}
-          <div className="relative overflow-visible mt-2 sm:mt-5 lg:mt-7 xl:mt-8">
+          <div className="relative overflow-visible mt-2 sm:mt-5 lg:mt-7 xl:mt-8 w-full min-w-0 max-w-full flex justify-center">
             <div className="relative w-full max-w-[17.5rem] xs:max-w-[19rem] sm:max-w-sm md:max-w-[26rem] mx-auto">
               <div
                 className="absolute inset-0 
               rounded-3xl bg-gradient-to-br 
               from-primary/35 via-primary/10 
-              to-emerald-500/20 blur-2xl animate-pulse"
+              to-emerald-500/20 blur-2xl animate-pulse pointer-events-none"
               />
               <div className="relative glass-strong rounded-3xl p-3 sm:p-3.5 glow-border animate-fade-in animation-delay-100 shadow-2xl border border-primary/30">
                 {/* Official Advisor Photograph Container */}

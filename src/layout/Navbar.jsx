@@ -226,16 +226,16 @@ export const Navbar = () => {
               e.preventDefault();
               navigateToSection(desktopNavItems[0], 0);
             }}
-            className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight hover:text-primary transition-colors shrink-0"
+            className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight hover:text-primary transition-colors min-w-0 max-w-[190px] xs:max-w-[260px] sm:max-w-none"
           >
-            <span className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-sm">
+            <span className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-sm shrink-0">
               {profile.initials}
             </span>
-            <div className="leading-none">
-              <span className="font-bold text-xs sm:text-sm tracking-tight text-foreground block">
+            <div className="leading-none min-w-0">
+              <span className="font-bold text-xs sm:text-sm tracking-tight text-foreground block truncate">
                 {profile.name}
               </span>
-              <span className="text-[0.6rem] sm:text-[0.65rem] font-medium text-primary tracking-wider uppercase block">
+              <span className="text-[0.58rem] sm:text-[0.65rem] font-medium text-primary tracking-wider uppercase block truncate">
                 {profile.title}
               </span>
             </div>

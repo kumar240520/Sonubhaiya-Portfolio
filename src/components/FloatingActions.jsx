@@ -1,11 +1,34 @@
 import { Phone, MessageCircle, MapPin } from "lucide-react";
 import { advisorProfile } from "../data/insuranceData";
+import { useState, useEffect } from "react";
 
 export const FloatingActions = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Hide floating actions while the user is in the Hero section (top 380px)
+      // so that Narendra's photo card, badges, and primary hero CTAs remain completely unobstructed.
+      if (window.scrollY > 380) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <aside
       aria-label="Quick Contact Actions"
-      className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end gap-2 pointer-events-auto"
+      className={`fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end gap-2 transition-all duration-300 ${
+        isVisible
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 translate-y-4 pointer-events-none"
+      }`}
     >
       {/* Quick Google Maps Action */}
       <a

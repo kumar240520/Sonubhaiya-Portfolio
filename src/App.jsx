@@ -47,7 +47,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip">
+    <div className="min-h-screen overflow-x-hidden w-full max-w-full relative">
       <Navbar />
       <main>
         <Hero />
