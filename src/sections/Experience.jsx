@@ -112,13 +112,13 @@ const TimelineCard = ({ exp, idx, onOpen }) => {
     >
       {/* Timeline Dot Indicator */}
       <div
-        className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${
+        className={`absolute left-3 sm:left-4 md:left-1/2 top-0 w-3 h-3 sm:w-4 sm:h-4 rounded-full -translate-x-1/2 ring-[3px] sm:ring-4 ring-background z-10 transition-all duration-500 ${
           isVisible ? "bg-primary scale-125 shadow-[0_0_15px_rgba(32,178,166,1)]" : "bg-muted-foreground/30"
         }`}
       />
 
       {/* Card Wrapper */}
-      <div className={`pl-6 sm:pl-8 md:pl-0 ${idx % 2 === 0 ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16"}`}>
+      <div className={`pl-8 sm:pl-10 md:pl-0 ${idx % 2 === 0 ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16"}`}>
         <BentoCard
           className="experience-bento-card animated-card-border p-4 sm:p-6 rounded-2xl transition-all duration-500 cursor-pointer"
           enableStars={false}
@@ -216,13 +216,13 @@ export const Experience = () => {
         {/* Dynamic Interactive Timeline */}
         <div ref={containerRef} className="relative min-h-[400px]">
           {/* Background Tracking Route Line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-muted-foreground/10 md:-translate-x-1/2" />
+          <div className="absolute left-3 sm:left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-muted-foreground/10 md:-translate-x-1/2" />
 
           {/* Active Revealing Laser Line Indicator */}
           <div
             ref={lineRef}
             style={{ transformOrigin: "top", transform: "scaleY(0)", willChange: "transform" }}
-            className="absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary/80 to-highlight md:-translate-x-1/2 shadow-[0_0_15px_rgba(32,178,166,0.6)] transition-transform duration-150 ease-out"
+            className="absolute left-3 sm:left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary/80 to-highlight md:-translate-x-1/2 shadow-[0_0_15px_rgba(32,178,166,0.6)] transition-transform duration-150 ease-out"
           />
 
           {/* Cards Stack Mapping */}

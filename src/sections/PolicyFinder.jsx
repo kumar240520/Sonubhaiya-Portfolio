@@ -420,7 +420,7 @@ export const PolicyFinder = () => {
 
         {/* Step 2 & 3: Interactive Configuration & Real-Time Calculated Output */}
         <div className="max-w-6xl mx-auto">
-          <div className="p-6 sm:p-8 lg:p-10 rounded-3xl glass-strong border-2 border-primary/30 relative overflow-hidden shadow-2xl">
+          <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl glass-strong border-2 border-primary/30 relative overflow-hidden shadow-2xl">
             {/* Top Accent Gradient Bar */}
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-emerald-500 to-amber-500" />
 

@@ -140,28 +140,28 @@ export const FAQ = () => {
                     <button
                       onClick={() => toggleAccordion(idx)}
                       aria-expanded={isOpen}
-                      className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-foreground hover:text-primary transition-colors cursor-pointer"
+                      className="w-full text-left p-4 sm:p-6 flex items-start justify-between gap-3 sm:gap-4 font-bold text-sm sm:text-base text-foreground hover:text-primary transition-colors cursor-pointer"
                     >
-                      <span className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-                        <span className="text-xs font-mono text-primary font-bold px-2 py-0.5 rounded-md bg-primary/10 shrink-0">
+                      <div className="flex items-start gap-2.5 flex-1">
+                        <span className="text-xs font-mono text-primary font-bold px-2 py-0.5 rounded-md bg-primary/10 shrink-0 mt-0.5">
                           {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </span>
                         {item.categoryLabel && (
-                          <span className="text-[0.65rem] font-bold uppercase tracking-wider text-primary/80 bg-primary/5 px-2 py-0.5 rounded-full border border-primary/15 shrink-0 hidden sm:inline-block">
+                          <span className="text-[0.65rem] font-bold uppercase tracking-wider text-primary/80 bg-primary/5 px-2 py-0.5 rounded-full border border-primary/15 shrink-0 hidden sm:inline-block mt-0.5">
                             {item.categoryLabel}
                           </span>
                         )}
-                        <span>{item.question}</span>
-                      </span>
+                        <span className="leading-snug">{item.question}</span>
+                      </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-primary shrink-0 transition-transform duration-300 ${
+                        className={`w-5 h-5 text-primary shrink-0 mt-0.5 transition-transform duration-300 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
 
                     {isOpen && (
-                      <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-1 animate-fade-in">
+                      <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-1 animate-fade-in">
                         <p>{item.answer}</p>
                       </div>
                     )}

@@ -109,7 +109,7 @@ export const Hero = () => {
 
             {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.18] sm:leading-tight tracking-tight animate-fade-in animation-delay-100">
                 Protect what <span className="text-primary glow-text">matters.</span>
                 <br />
                 Plan what comes
@@ -118,7 +118,7 @@ export const Hero = () => {
                   next with confidence.
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 leading-relaxed">
+              <p className="text-base sm:text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 leading-relaxed">
                 Hi, I'm <strong className="text-foreground">{advisorProfile.name}</strong>, {advisorProfile.title}. Helping families and individuals across {advisorProfile.location} and India build unbreakable life protection, secure children's higher education, and plan dignified retirements with sovereign security.
               </p>
             </div>
@@ -241,7 +241,7 @@ export const Hero = () => {
 
           {/* Right Column - Official Advisor Profile Showcase */}
           <div className="relative overflow-visible mt-3 sm:mt-5 lg:mt-7 xl:mt-8">
-            <div className="relative w-full max-w-[19rem] sm:max-w-sm md:max-w-[26rem] mx-auto">
+            <div className="relative w-full max-w-[17.5rem] xs:max-w-[19rem] sm:max-w-sm md:max-w-[26rem] mx-auto">
               <div
                 className="absolute inset-0 
               rounded-3xl bg-gradient-to-br 
@@ -278,21 +278,21 @@ export const Hero = () => {
                 </div>
 
                 {/* Floating Availability Tag */}
-                <div className="absolute -bottom-4 right-2 sm:-right-4 glass-strong rounded-2xl px-4 py-2.5 shadow-xl border border-emerald-500/30 animate-float">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping" />
+                <div className="absolute -bottom-3 right-1 sm:-bottom-4 sm:-right-4 glass-strong rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2.5 shadow-xl border border-emerald-500/30 animate-float">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-emerald-500 rounded-full animate-ping" />
                     <div>
-                      <div className="text-xs font-bold text-foreground">Available Now</div>
-                      <div className="text-[0.65rem] text-muted-foreground">Free 1-on-1 Consultation</div>
+                      <div className="text-[0.7rem] sm:text-xs font-bold text-foreground">Available Now</div>
+                      <div className="text-[0.6rem] sm:text-[0.65rem] text-muted-foreground">Free 1-on-1 Consultation</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Floating Advisor Status Badge */}
-                <div className="absolute -top-4 left-2 sm:-left-4 glass-strong rounded-2xl px-4 py-2.5 shadow-xl border border-primary/30 animate-float animation-delay-500">
+                <div className="absolute -top-3 left-1 sm:-top-4 sm:-left-4 glass-strong rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2.5 shadow-xl border border-primary/30 animate-float animation-delay-500">
                   <div className="flex items-center gap-2">
-                    <div className="text-lg sm:text-xl font-black text-primary font-mono tracking-wider">LIC</div>
-                    <div className="text-[0.7rem] text-muted-foreground font-semibold border-l border-border/80 pl-2">
+                    <div className="text-base sm:text-xl font-black text-primary font-mono tracking-wider">LIC</div>
+                    <div className="text-[0.65rem] sm:text-[0.7rem] text-muted-foreground font-semibold border-l border-border/80 pl-2">
                       Branch {advisorProfile.branchCode}
                     </div>
                   </div>

@@ -162,53 +162,53 @@ export const PlanCalculator = () => {
         </Reveal>
 
         {/* Tab Switcher */}
-        <Reveal direction="up" className="max-w-5xl mx-auto mb-10">
-          <div className="p-1.5 rounded-2xl glass-strong border border-border/80 flex flex-wrap sm:flex-nowrap gap-2 justify-center shadow-lg">
+        <Reveal direction="up" className="max-w-5xl mx-auto mb-8 sm:mb-10">
+          <div className="p-1.5 rounded-2xl glass-strong border border-border/80 grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2 shadow-lg">
             <button
               onClick={() => setActiveTab("hlv")}
-              className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-center cursor-pointer ${
                 activeTab === "hlv"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 scale-[1.02]"
                   : "text-muted-foreground hover:text-foreground hover:bg-surface/50"
               }`}
             >
-              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <ShieldAlert className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>1. Life Cover (HLV)</span>
             </button>
 
             <button
               onClick={() => setActiveTab("child")}
-              className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-center cursor-pointer ${
                 activeTab === "child"
                   ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/25 scale-[1.02]"
                   : "text-muted-foreground hover:text-foreground hover:bg-surface/50"
               }`}
             >
-              <GraduationCap className="w-4 h-4 shrink-0" />
+              <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>2. Child College Fund</span>
             </button>
 
             <button
               onClick={() => setActiveTab("pension")}
-              className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-center cursor-pointer ${
                 activeTab === "pension"
                   ? "bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-md shadow-purple-500/25 scale-[1.02]"
                   : "text-muted-foreground hover:text-foreground hover:bg-surface/50"
               }`}
             >
-              <Armchair className="w-4 h-4 shrink-0" />
+              <Armchair className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>3. Monthly Pension</span>
             </button>
 
             <button
               onClick={() => setActiveTab("savings")}
-              className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-center cursor-pointer ${
                 activeTab === "savings"
                   ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md shadow-amber-500/25 scale-[1.02]"
                   : "text-muted-foreground hover:text-foreground hover:bg-surface/50"
               }`}
             >
-              <Coins className="w-4 h-4 shrink-0" />
+              <Coins className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>4. Limited Pay Savings</span>
             </button>
           </div>
@@ -216,7 +216,7 @@ export const PlanCalculator = () => {
 
         {/* Calculator Main Container */}
         <Reveal direction="up" className="max-w-5xl mx-auto">
-          <div className="glass-strong rounded-3xl p-6 sm:p-10 lg:p-12 border border-border/80 shadow-2xl relative overflow-hidden">
+          <div className="glass-strong rounded-3xl p-4 sm:p-8 lg:p-12 border border-border/80 shadow-2xl relative overflow-hidden">
             
             {/* Category Banner */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-border/60">
@@ -622,7 +622,7 @@ export const PlanCalculator = () => {
 
               {/* Right Column: Dynamic Results Card */}
               <div className="lg:col-span-5">
-                <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl relative overflow-hidden transition-all duration-500 ${
+                <div className={`p-4 sm:p-8 rounded-2xl sm:rounded-3xl border shadow-xl relative overflow-hidden transition-all duration-500 ${
                   activeTab === "hlv" 
                     ? "bg-gradient-to-br from-blue-950/40 via-surface to-background border-blue-500/30" 
                     : activeTab === "child"

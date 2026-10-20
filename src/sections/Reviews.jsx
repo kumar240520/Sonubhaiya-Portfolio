@@ -310,8 +310,8 @@ export const Reviews = () => {
                     </div>
                   </div>
 
-                  {/* Two Column Inputs: Name & City */}
-                  <div className="grid grid-cols-2 gap-2.5">
+                  {/* Name & City Inputs: 1 col on mobile, 2 cols on tablet/desktop */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                       <label className="block text-[0.68rem] font-bold text-muted-foreground mb-0.5 uppercase tracking-wider">
                         Full Name *

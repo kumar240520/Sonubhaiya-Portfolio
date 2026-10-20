@@ -413,15 +413,15 @@ export const Projects = () => {
         </Reveal>
 
         {/* Interactive Filter Pills */}
-        <Reveal direction="up" className="max-w-5xl mx-auto mb-12">
-          <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl glass border border-border/80 shadow-sm">
+        <Reveal direction="up" className="max-w-5xl mx-auto mb-8 sm:mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl glass border border-border/80 shadow-sm">
             {filterCategories.map((filter) => {
               const isActive = selectedFilter === filter.id;
               return (
                 <button
                   key={filter.id}
                   onClick={() => setSelectedFilter(filter.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-1.5 ${
+                  className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-[0.7rem] sm:text-xs font-bold transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-105"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface/60"
@@ -557,9 +557,9 @@ export const Projects = () => {
             <img 
               src={activeSolution?.image} 
               alt={activeSolution?.title} 
-              className="max-h-[360px] sm:max-h-[440px] w-auto max-w-full object-contain rounded-xl shadow-md"
+              className="max-h-[250px] sm:max-h-[440px] w-auto max-w-full object-contain rounded-xl shadow-md"
             />
-            <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[0.68rem] text-white font-bold border border-white/20">
+            <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[0.62rem] sm:text-[0.68rem] text-white font-bold border border-white/20">
               Official LIC Brochure Poster
             </div>
             <a 

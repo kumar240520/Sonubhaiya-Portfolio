@@ -97,7 +97,7 @@ export const About = () => {
           {/* Right Column - Highlights */}
           <Reveal direction="right" className="w-full">
             <BentoGrid
-              className="grid grid-cols-2 gap-3 sm:gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6"
               enableSpotlight={true}
               spotlightRadius={320}
               glowColor="32, 178, 166"
@@ -117,7 +117,7 @@ export const About = () => {
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 sm:mb-4 hover:bg-primary/20 transition-colors">
                       <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                     </div>
-                    <h3 className="text-sm sm:text-lg font-semibold mb-2">{item.title}</h3>
+                    <h3 className="text-base sm:text-lg font-semibold mb-2">{item.title}</h3>
                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {item.description}
                     </p>
@@ -130,13 +130,13 @@ export const About = () => {
 
         {/* Quick Link Banner to Official LIC Product Suite */}
         <Reveal direction="up" className="mt-14 max-w-5xl mx-auto">
-          <div className="p-5 sm:p-6 rounded-3xl glass-strong border border-primary/25 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xl">
-            <div className="flex items-center gap-4">
+          <div className="p-4 sm:p-6 rounded-3xl glass-strong border border-primary/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5 shadow-xl">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-4">
               <div className="flex -space-x-3 overflow-hidden shrink-0">
-                <img src="/images/plans/jeevan-amar-955.jpg" alt="Plan 955" className="inline-block h-12 w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
-                <img src="/images/plans/jeevan-labh-736.jpeg" alt="Plan 736" className="inline-block h-12 w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
-                <img src="/images/plans/jeevan-tarun-834.jpg" alt="Plan 834" className="inline-block h-12 w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
-                <img src="/images/plans/jeevan-shanti-858.jpg" alt="Plan 858" className="inline-block h-12 w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
+                <img src="/images/plans/jeevan-amar-955.jpg" alt="Plan 955" className="inline-block h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
+                <img src="/images/plans/jeevan-labh-736.jpeg" alt="Plan 736" className="inline-block h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
+                <img src="/images/plans/jeevan-tarun-834.jpg" alt="Plan 834" className="inline-block h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
+                <img src="/images/plans/jeevan-shanti-858.jpg" alt="Plan 858" className="inline-block h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-cover ring-2 ring-background shadow-md" />
               </div>
               <div>
                 <h4 className="font-bold text-foreground text-sm sm:text-base">
@@ -149,7 +149,7 @@ export const About = () => {
             </div>
             <a
               href="#solutions"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs sm:text-sm hover:opacity-90 shadow-md shadow-primary/25 transition-all shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs sm:text-sm hover:opacity-90 shadow-md shadow-primary/25 transition-all shrink-0"
             >
               <span>Explore Official Product Suite</span>
               <ArrowRight className="w-4 h-4" />
