@@ -150,21 +150,24 @@ export const Hero = () => {
             </div>
 
             {/* Interactive Quick Goal Selector Pills */}
-            <div className="space-y-1.5 animate-fade-in animation-delay-350 pt-1 w-full min-w-0 max-w-full overflow-hidden">
+            <div className="space-y-1.5 animate-fade-in animation-delay-350 pt-1 w-full min-w-0 max-w-full">
               <div className="flex items-center justify-between">
                 <span className="text-[0.68rem] sm:text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   Interactive Quick Nav:
                 </span>
-                <span className="text-[0.65rem] sm:text-[0.7rem] text-primary font-medium shrink-0">Swipe &rarr;</span>
+                <span className="text-[0.65rem] sm:text-[0.7rem] text-primary font-medium shrink-0">
+                  <span className="sm:hidden">Swipe &rarr;</span>
+                  <span className="hidden sm:inline">Click to explore instant match</span>
+                </span>
               </div>
-              <div className="w-full min-w-0 max-w-full flex items-center gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar py-1">
+              <div className="w-full min-w-0 max-w-full flex items-center gap-1.5 sm:gap-2 flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar py-1">
                 <a
                   href="#policy-finder"
                   title="Pure Term Cover - Jeevan Amar (Plan 955)"
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[0.68rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 border border-blue-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm active:scale-95"
                 >
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-                  <span>Term (955)</span>
+                  <span>Term Cover (955)</span>
                 </a>
                 <a
                   href="#policy-finder"
@@ -172,7 +175,7 @@ export const Hero = () => {
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[0.68rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm active:scale-95"
                 >
                   <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                  <span>Child (Tarun)</span>
+                  <span>Child Education (Tarun)</span>
                 </a>
                 <a
                   href="#policy-finder"
@@ -180,7 +183,7 @@ export const Hero = () => {
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[0.68rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm active:scale-95"
                 >
                   <Coins className="w-3.5 h-3.5 shrink-0" />
-                  <span>Lifetime (871)</span>
+                  <span>10% Lifetime (871)</span>
                 </a>
                 <a
                   href="#policy-finder"
@@ -196,54 +199,52 @@ export const Hero = () => {
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[0.68rem] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/25 transition-all duration-300 flex items-center gap-1.5 hover:scale-105 shadow-sm active:scale-95"
                 >
                   <HeartHandshake className="w-3.5 h-3.5 shrink-0" />
-                  <span>Couple Plan</span>
+                  <span>Couple Security</span>
                 </a>
               </div>
             </div>
 
-            {/* Direct Contact Channels - 2x2 Grid on Mobile, Flex on Tablet/Desktop */}
-            <div className="space-y-1.5 animate-fade-in animation-delay-400 pt-2 border-t border-border/50 w-full min-w-0 max-w-full">
-              <span className="text-[0.68rem] sm:text-xs text-muted-foreground font-semibold uppercase tracking-wider block">
-                Direct Contact Channels:
+            {/* Direct Contact Channels - Single Clean Horizontal Row */}
+            <div className="flex items-center flex-wrap gap-2 sm:gap-2.5 animate-fade-in animation-delay-400 pt-2 border-t border-border/50 w-full min-w-0">
+              <span className="text-xs text-muted-foreground font-medium shrink-0 mr-1">
+                Direct contact:
               </span>
-              <div className="grid grid-cols-2 xs:grid-cols-4 sm:flex sm:flex-wrap items-center gap-2 w-full min-w-0 max-w-full">
-                <a
-                  href={advisorProfile.phoneHref}
-                  aria-label={`Call ${advisorProfile.name}`}
-                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
-                >
-                  <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span className="truncate">Call Now</span>
-                </a>
-                <a
-                  href={advisorProfile.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`WhatsApp ${advisorProfile.name}`}
-                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-emerald-500/10 hover:text-emerald-500 transition-all active:scale-95"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  <span className="truncate">WhatsApp</span>
-                </a>
-                <a
-                  href={advisorProfile.emailHref}
-                  aria-label={`Email ${advisorProfile.name}`}
-                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all active:scale-95"
-                >
-                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span className="truncate">Email</span>
-                </a>
-                <a
-                  href={advisorProfile.locationHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Office Location on Google Maps"
-                  className="w-full min-w-0 truncate inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl glass text-xs font-semibold hover:bg-amber-500/10 hover:text-amber-500 text-foreground transition-all active:scale-95"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span className="truncate">Office Map</span>
-                </a>
-              </div>
+              <a
+                href={advisorProfile.phoneHref}
+                aria-label={`Call ${advisorProfile.name}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all duration-300 shadow-sm active:scale-95 shrink-0"
+              >
+                <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>Call Now</span>
+              </a>
+              <a
+                href={advisorProfile.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${advisorProfile.name}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-emerald-500/10 hover:text-emerald-500 transition-all duration-300 shadow-sm active:scale-95 shrink-0"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={advisorProfile.emailHref}
+                aria-label={`Email ${advisorProfile.name}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-primary/10 hover:text-primary transition-all duration-300 shadow-sm active:scale-95 shrink-0"
+              >
+                <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>Email</span>
+              </a>
+              <a
+                href={advisorProfile.locationHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Office Location on Google Maps"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold hover:bg-amber-500/10 hover:text-amber-500 text-foreground transition-all duration-300 shadow-sm active:scale-95 shrink-0"
+              >
+                <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>Office Map</span>
+              </a>
             </div>
           </div>
 
