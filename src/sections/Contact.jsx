@@ -54,7 +54,7 @@ export const Contact = () => {
     name: "",
     phone: "",
     email: "",
-    city: "Jaipur, Odisha",
+    city: "Jajpur, Odisha",
     interest: "family-protection",
     meetingPreference: "doorstep", // 'doorstep', 'call', 'whatsapp', 'video'
     urgency: "today", // 'urgent', 'today', 'weekend', 'flexible'
@@ -472,7 +472,7 @@ export const Contact = () => {
                 <span className="font-bold text-base sm:text-lg text-foreground">Active Advisory Hours</span>
               </div>
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
-                Available for in-person consultations across Jaipur Town / Jajpur (Swainkhanda, Brahmabarada, Cuttack, and surrounding areas), plus phone & video consultations for families across India.
+                Available for in-person consultations across Jajpur Town (Swainkhanda, Brahmabarada, Cuttack, and surrounding areas), plus phone & video consultations for families across India.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-primary">
                 <Clock className="w-4 h-4" />
