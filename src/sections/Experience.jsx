@@ -12,7 +12,7 @@ const experiences = [
     company: `${advisorProfile.branch}`,
     description:
       "Managing 500+ family portfolios, guiding over 180+ families and 250+ clients with tailored life protection, retirement pensions, and 100% claim settlement assistance.",
-    details: "As Senior Life Insurance Consultant at Jaipur Town Branch (Code: 58D), I actively manage 500+ family portfolios and provide comprehensive financial planning across Odisha and India. My practice conducts free doorstep policy servicing camps for lapsed policy revival, KYC updates, and death/maturity claim facilitation.",
+    details: "As Senior Life Insurance Consultant at Jajpur Town Branch (Code: 58D), I actively manage 500+ family portfolios and provide comprehensive financial planning across Odisha and India. My practice conducts free doorstep policy servicing camps for lapsed policy revival, KYC updates, and death/maturity claim facilitation.",
     responsibilities: [
       "Managing 500+ active family insurance portfolios across Odisha & pan-India.",
       "Conducted multiple free community policy servicing camps in Jajpur Town.",
@@ -264,7 +264,7 @@ export const Experience = () => {
                   <Calendar className="w-4 h-4" /> {activeExp?.period}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4" /> Jaipur, Odisha & Pan-India Service
+                  <MapPin className="w-4 h-4" /> Jajpur, Odisha & Pan-India Service
                 </span>
               </div>
             </div>

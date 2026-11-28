@@ -4,8 +4,8 @@ export const advisorProfile = {
   title: "Senior Life Insurance Consultant",
   designation: "Senior Life Insurance Consultant & Financial Advisor",
   agencyCode: "0557850 / LIC0557758D",
-  branch: "Jaipur Town Branch (Branch Code: 58D), Odisha",
-  branchName: "Jaipur Town Branch",
+  branch: "Jajpur Town Branch (Branch Code: 58D), Odisha",
+  branchName: "Jajpur Town Branch",
   branchCode: "58D",
   phone: "+91 8919347428",
   phoneDisplay: "+91 8919347428",
@@ -14,7 +14,7 @@ export const advisorProfile = {
   whatsappHref: "https://wa.me/918919347428?text=Hello%20Narendra%20ji%2C%20I%20would%20like%20to%20know%20more%20about%20LIC%20insurance%20plans.",
   email: "nkp12588@gmail.com",
   emailHref: "mailto:nkp12588@gmail.com",
-  location: "Jaipur, Odisha",
+  location: "Jajpur, Odisha",
   officeAddress: "At-Swainkhanda, P.O-Janpada, Via-Brahmabarada, Dist- Jajpur, Odisha",
   locationHref: "https://maps.app.goo.gl/5PVzjoH1N3A7yMzN8",
   googleMapsUrl: "https://maps.app.goo.gl/5PVzjoH1N3A7yMzN8",
@@ -278,7 +278,7 @@ export const whyChooseMePoints = [
   {
     icon: "ClockAlert",
     title: "Doorstep & Digital Servicing",
-    description: "Whether you prefer an in-person meeting in Jajpur/Jaipur Town or paperless digital onboarding from anywhere in India, the process is seamless."
+    description: "Whether you prefer an in-person meeting in Jajpur Town or paperless digital onboarding from anywhere in India, the process is seamless."
   },
   {
     icon: "HeartHandshake",

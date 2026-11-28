@@ -54,7 +54,7 @@ export const Contact = () => {
     name: "",
     phone: "",
     email: "",
-    city: "Jaipur, Odisha",
+    city: "Jajpur, Odisha",
     interest: "family-protection",
     meetingPreference: "doorstep", // 'doorstep', 'call', 'whatsapp', 'video'
     urgency: "today", // 'urgent', 'today', 'weekend', 'flexible'
@@ -79,7 +79,7 @@ export const Contact = () => {
     };
 
     const modeMap = {
-      doorstep: "In-Person Doorstep Meeting (Jaipur/Jajpur)",
+      doorstep: "In-Person Doorstep Meeting (Jajpur)",
       call: "Direct Phone Call",
       whatsapp: "WhatsApp Chat Discussion",
       video: "Video Call (Google Meet)"
@@ -127,7 +127,7 @@ export const Contact = () => {
         name: "",
         phone: "",
         email: "",
-        city: "Jaipur, Odisha",
+        city: "Jajpur, Odisha",
         interest: "family-protection",
         meetingPreference: "doorstep",
         urgency: "today",
@@ -256,7 +256,7 @@ export const Contact = () => {
                   <input
                     id="city"
                     type="text"
-                    placeholder="e.g. Jaipur / Jajpur, Odisha"
+                    placeholder="e.g. Jajpur, Odisha"
                     value={formData.city}
                     onChange={(e) =>
                       setFormData({ ...formData, city: e.target.value })
@@ -299,7 +299,7 @@ export const Contact = () => {
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { id: "doorstep", label: "Doorstep", sub: "Jaipur/Jajpur", icon: <Home className="w-3.5 h-3.5" />, color: "border-amber-500/50 bg-amber-500/10 text-amber-500" },
+                    { id: "doorstep", label: "Doorstep", sub: "Jajpur", icon: <Home className="w-3.5 h-3.5" />, color: "border-amber-500/50 bg-amber-500/10 text-amber-500" },
                     { id: "call", label: "Phone Call", sub: "Direct voice", icon: <PhoneCall className="w-3.5 h-3.5" />, color: "border-blue-500/50 bg-blue-500/10 text-blue-500" },
                     { id: "whatsapp", label: "WhatsApp", sub: "Fast text", icon: <MessageCircle className="w-3.5 h-3.5" />, color: "border-emerald-500/50 bg-emerald-500/10 text-emerald-500" },
                     { id: "video", label: "Video Call", sub: "Google Meet", icon: <Video className="w-3.5 h-3.5" />, color: "border-indigo-500/50 bg-indigo-500/10 text-indigo-500" },
@@ -472,7 +472,7 @@ export const Contact = () => {
                 <span className="font-bold text-base sm:text-lg text-foreground">Active Advisory Hours</span>
               </div>
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
-                Available for in-person consultations across Jaipur Town / Jajpur (Swainkhanda, Brahmabarada, Cuttack, and surrounding areas), plus phone & video consultations for families across India.
+                Available for in-person consultations across Jajpur Town (Swainkhanda, Brahmabarada, Cuttack, and surrounding areas), plus phone & video consultations for families across India.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-primary">
                 <Clock className="w-4 h-4" />
